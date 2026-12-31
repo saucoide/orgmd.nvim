@@ -39,6 +39,7 @@
 ---@field patterns? orgmd.pattern.UserConfigs
 ---@field on? orgmd.on.UserConfig
 ---@field fold? orgmd.fold.UserConfig
+---@field link_open? orgmd.link_open.UserConfig
 ---@field notes? orgmd.notes.UserConfig
 
 ---@class (exact) orgmd.anti.conceal.UserConfig
@@ -306,6 +307,14 @@
 ---@class (exact) orgmd.fold.keymaps.UserConfig
 ---@field cycle? string|false
 ---@field cycle_global? string|false
+
+---@class (exact) orgmd.link_open.UserConfig
+---@field enabled? boolean
+---@field keymaps? orgmd.link_open.keymaps.UserConfig
+
+---@class (exact) orgmd.link_open.keymaps.UserConfig
+---@field open? string|false
+---@field mouse? string|false
 
 ---@class (exact) orgmd.notes.UserConfig
 ---@field enabled? boolean

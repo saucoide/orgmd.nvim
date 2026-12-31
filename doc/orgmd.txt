@@ -6,10 +6,11 @@ Table of Contents                                    *orgmd-table-of-contents*
 1. Overview                                                   |orgmd-overview|
 2. Install                                                     |orgmd-install|
 3. Headline Cycling                                               |orgmd-fold|
-4. Notes                                                         |orgmd-notes|
-5. Commands                                                   |orgmd-commands|
-6. Rendering & Highlights                                    |orgmd-rendering|
-7. Acknowledgments                                     |orgmd-acknowledgments|
+4. Link Opening                                              |orgmd-link-open|
+5. Notes                                                         |orgmd-notes|
+6. Commands                                                   |orgmd-commands|
+7. Rendering & Highlights                                    |orgmd-rendering|
+8. Acknowledgments                                     |orgmd-acknowledgments|
 
 ==============================================================================
 1. Overview                                                   *orgmd-overview*
@@ -35,6 +36,7 @@ Requirements:
 - Optional icon provider: mini.icons or nvim-web-devicons
 - Optional picker: snacks.picker, telescope.nvim, fzf-lua, or mini.pick
   (falls back to vim.ui.select)
+- Optional inline images: snacks.nvim (`image = { enabled = true }`)
 
 lazy.nvim ~
 >lua
@@ -92,7 +94,29 @@ Default configuration:
 <
 
 ==============================================================================
-4. Notes                                                         *orgmd-notes*
+4. Link Opening                                              *orgmd-link-open*
+
+Click (`<LeftMouse>`) or press `<CR>` in Normal mode on any link:
+- Local files (relative paths, `~/...`, `/...`, optional `#heading` or `:line`)
+  open in the current buffer via `:edit`.
+- External URLs (`https://`, `http://`, `www.`, `mailto:`) open externally via
+  `vim.ui.open`.
+
+Default configuration:
+>lua
+    require('orgmd').setup({
+        link_open = {
+            enabled = true,
+            keymaps = {
+                open = '<CR>',
+                mouse = '<LeftMouse>', -- or '<2-LeftMouse>' / false
+            },
+        },
+    })
+<
+
+==============================================================================
+5. Notes                                                         *orgmd-notes*
 
 Plain-Markdown notes stored in `notes.directory` with YAML frontmatter tags
 (`title` and `tags`), indexed in pure Lua with no external CLI or database.
@@ -137,7 +161,7 @@ Default configuration:
 <
 
 ==============================================================================
-5. Commands                                                   *orgmd-commands*
+6. Commands                                                   *orgmd-commands*
 
 Rendering:
   :Orgmd [enable]              Enable rendering globally
@@ -156,6 +180,7 @@ Headline cycling:
   :Orgmd fold_overview         Show only top-level headings
   :Orgmd fold_contents         Show all headings, hide bodies
   :Orgmd fold_show_all         Expand everything
+  :Orgmd link_open             Open link under cursor (file or browser)
 
 Notes:
   :Orgmd note_find             Find note or create new (`<C-n>`)
@@ -166,7 +191,7 @@ Notes:
   :Orgmd note_tag_remove [tag] Remove a tag from the current note
 
 ==============================================================================
-6. Rendering & Highlights                                    *orgmd-rendering*
+7. Rendering & Highlights                                    *orgmd-rendering*
 
 All rendering options (heading, code, bullet, checkbox, quote, pipe_table,
 callout, link, indent, etc.) match upstream render-markdown.nvim. Highlight
@@ -178,7 +203,7 @@ See `lua/orgmd/init.lua`, `lua/orgmd/settings.lua`, and
 `lua/orgmd/core/colors.lua` for all defaults.
 
 ==============================================================================
-7. Acknowledgments                                     *orgmd-acknowledgments*
+8. Acknowledgments                                     *orgmd-acknowledgments*
 
 - render-markdown.nvim <https://github.com/MeanderingProgrammer/render-markdown.nvim>
   The original plugin this project is forked from.

@@ -128,6 +128,10 @@ function M.fold_show_all()
     require('orgmd.core.fold').show_all()
 end
 
+function M.link_open()
+    require('orgmd.core.link').open()
+end
+
 function M.note_find()
     require('orgmd.notes').find()
 end

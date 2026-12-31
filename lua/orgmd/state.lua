@@ -26,6 +26,7 @@ function M.setup(config)
     M.patterns = config.patterns
     M.on = config.on
     M.fold = config.fold
+    M.link_open = config.link_open
     M.notes = config.notes
 
     -- reset cache
@@ -96,6 +97,7 @@ function M.validate()
             on = settings.on.schema(),
             overrides = settings.overrides.schema(),
             fold = settings.fold.schema(),
+            link_open = settings.link_open.schema(),
             notes = settings.notes.schema(),
         })
     )

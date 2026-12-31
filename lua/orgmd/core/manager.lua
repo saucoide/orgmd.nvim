@@ -129,6 +129,7 @@ function M.attach(buf)
         ui.update(buf, env.buf.win(buf), 'Initial', true)
     end
     require('orgmd.core.fold').attach(buf)
+    require('orgmd.core.link').attach(buf)
     require('orgmd.notes').attach(buf)
 end
 

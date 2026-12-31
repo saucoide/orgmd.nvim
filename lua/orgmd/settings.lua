@@ -1817,6 +1817,46 @@ function M.fold.schema()
     }
 end
 
+---@class orgmd.link_open.Settings
+M.link_open = {}
+
+---@class (exact) orgmd.link_open.Config
+---@field enabled boolean
+---@field keymaps orgmd.link_open.keymaps.Config
+
+---@class (exact) orgmd.link_open.keymaps.Config
+---@field open string|false
+---@field mouse string|false
+
+---@type orgmd.link_open.Config
+M.link_open.default = {
+    -- Turn on / off opening links on click / keypress.
+    enabled = true,
+    -- Buffer-local normal-mode keymaps (set either to false to disable).
+    keymaps = {
+        open = '<CR>',
+        mouse = '<LeftMouse>',
+    },
+}
+
+---@return orgmd.Schema
+function M.link_open.schema()
+    ---@type orgmd.Schema
+    local keymap = { union = { { type = 'string' }, { enum = { false } } } }
+    ---@type orgmd.Schema
+    return {
+        record = {
+            enabled = { type = 'boolean' },
+            keymaps = {
+                record = {
+                    open = keymap,
+                    mouse = keymap,
+                },
+            },
+        },
+    }
+end
+
 ---@class orgmd.notes.Settings
 M.notes = {}
 

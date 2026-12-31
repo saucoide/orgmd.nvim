@@ -42,6 +42,7 @@ local M = {}
 ---@field patterns orgmd.pattern.Configs
 ---@field on orgmd.on.Config
 ---@field fold orgmd.fold.Config
+---@field link_open orgmd.link_open.Config
 ---@field notes orgmd.notes.Config
 
 ---@private
@@ -107,6 +108,7 @@ M.default = {
     win_options = settings.win_options.default,
     overrides = settings.overrides.default,
     fold = settings.fold.default,
+    link_open = settings.link_open.default,
     notes = settings.notes.default,
     yaml = settings.yaml.default,
 }

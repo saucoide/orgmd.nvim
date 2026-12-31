@@ -1,7 +1,8 @@
 # orgmd.nvim
 
 Markdown rendering, Emacs Org-mode 3-way headline cycling, and simple
-Roam-style note taking for Neovim.
+Roam-style note taking for Neovim. This is a personal fork adding some stuff i
+wanted, nothing fancy.
 
 > Forked from [MeanderingProgrammer/render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim).
 > All Markdown rendering capabilities and configuration options are inherited
@@ -15,6 +16,8 @@ Roam-style note taking for Neovim.
 - **Emacs Org-mode 3-way headline cycling**:
   - Local (`<Tab>` on a heading): `FOLDED` → `CHILDREN` → `SUBTREE`.
   - Global (`<S-Tab>`): `OVERVIEW` → `CONTENTS` → `SHOW ALL`.
+- **Link opening**: Click (`<LeftMouse>`) or press `<CR>` on any link — opens
+  local files in the same buffer (like `oil.nvim`) and URLs externally via `vim.ui.open`.
 - **Lightweight notes, tagging & search**:
   - Plain Markdown files with YAML frontmatter (`title`, `tags`).
   - Fast pure-Lua frontmatter index (no SQLite, no external CLI, no agenda/backlink bloat).
@@ -29,6 +32,8 @@ Roam-style note taking for Neovim.
   or [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
 - Optional picker: `snacks.picker`, `telescope.nvim`, `fzf-lua`, or `mini.pick`
   (falls back to `vim.ui.select`)
+- Optional inline images: [`snacks.nvim`](https://github.com/folke/snacks.nvim/blob/main/docs/image.md)
+  (`image = { enabled = true }`)
 
 ## Install
 
@@ -64,6 +69,28 @@ require('orgmd').setup({
         keymaps = {
             cycle = '<Tab>',
             cycle_global = '<S-Tab>',
+        },
+    },
+})
+```
+
+## Link Opening
+
+Click (`<LeftMouse>`) or press `<CR>` in Normal mode on any Markdown link
+(`[label](dest)`, `<autolink>`, `[[wikilink]]`, reference link, or bare URL):
+
+- **Local files** (relative paths, `~/...`, `/...`, optional `#heading` or `:line`)
+  open directly in the current buffer via `:edit` (like `oil.nvim`).
+- **External URLs** (`https://`, `http://`, `www.`, `mailto:`) open in your
+  browser via `vim.ui.open` (same as `oil.nvim`'s `actions.open_external`).
+
+```lua
+require('orgmd').setup({
+    link_open = {
+        enabled = true,
+        keymaps = {
+            open = '<CR>',
+            mouse = '<LeftMouse>', -- or '<2-LeftMouse>' / false
         },
     },
 })
@@ -135,6 +162,7 @@ Set any keymap to `false` to disable it.
 | `:Orgmd fold_overview`        | `require('orgmd').fold_overview()`     | Fold buffer to top-level headings             |
 | `:Orgmd fold_contents`        | `require('orgmd').fold_contents()`     | Show all headings, hide bodies                |
 | `:Orgmd fold_show_all`        | `require('orgmd').fold_show_all()`     | Expand all headings and bodies                |
+| `:Orgmd link_open`            | `require('orgmd').link_open()`         | Open link under cursor (file or browser)      |
 | `:Orgmd note_find`            | `require('orgmd').note_find()`         | Find note or create new (`<C-n>`)             |
 | `:Orgmd note_new [title]`     | `require('orgmd').note_new(title?)`    | Create a new note                             |
 | `:Orgmd note_tags [tag]`      | `require('orgmd').note_tags(tag?)`     | Browse notes by tag                           |
