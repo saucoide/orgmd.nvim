@@ -4,7 +4,6 @@ local settings = require('orgmd.settings')
 local M = {}
 
 ---@class (exact) orgmd.Config: orgmd.partial.Config, orgmd.state.Config
----@field preset orgmd.config.Preset
 ---@field overrides orgmd.overrides.Config
 
 ---@class (exact) orgmd.partial.Config: orgmd.base.Config
@@ -20,7 +19,6 @@ local M = {}
 ---@field html orgmd.html.Config
 ---@field indent orgmd.indent.Config
 ---@field inline_highlight orgmd.inline.highlight.Config
----@field latex orgmd.latex.Config
 ---@field link orgmd.link.Config
 ---@field padding orgmd.padding.Config
 ---@field paragraph orgmd.paragraph.Config
@@ -43,8 +41,8 @@ local M = {}
 ---@field injections orgmd.injection.Configs
 ---@field patterns orgmd.pattern.Configs
 ---@field on orgmd.on.Config
----@field completions orgmd.completions.Config
----@field custom_handlers table<string, orgmd.Handler>
+---@field fold orgmd.fold.Config
+---@field notes orgmd.notes.Config
 
 ---@private
 ---@type boolean
@@ -61,12 +59,6 @@ M.default = {
     -- Milliseconds that must pass before updating marks, updates occur.
     -- within the context of the visible window, not the entire buffer.
     debounce = 100,
-    -- Pre configured settings that will attempt to mimic various target user experiences.
-    -- User provided settings will take precedence.
-    -- | obsidian | mimic Obsidian UI                                          |
-    -- | lazy     | will attempt to stay up to date with LazyVim configuration |
-    -- | none     | does nothing                                               |
-    preset = 'none',
     -- The level of logs to write to file: vim.fn.stdpath('state') .. '/orgmd.log'.
     -- Only intended to be used for plugin development / debugging.
     log_level = 'error',
@@ -95,9 +87,7 @@ M.default = {
     patterns = settings.patterns.default,
     anti_conceal = settings.anti_conceal.default,
     padding = settings.padding.default,
-    latex = settings.latex.default,
     on = settings.on.default,
-    completions = settings.completions.default,
     heading = settings.heading.default,
     paragraph = settings.paragraph.default,
     code = settings.code.default,
@@ -116,7 +106,8 @@ M.default = {
     html = settings.html.default,
     win_options = settings.win_options.default,
     overrides = settings.overrides.default,
-    custom_handlers = settings.handlers.default,
+    fold = settings.fold.default,
+    notes = settings.notes.default,
     yaml = settings.yaml.default,
 }
 
@@ -141,15 +132,6 @@ end
 function M.resolve_config(user)
     local preset = require('orgmd.lib.presets').get(user)
     local config = vim.tbl_deep_extend('force', M.default, preset, user)
-
-    -- override settings that are incompatible with neovim version
-    local compat = require('orgmd.lib.compat')
-    if config.code.border == 'hide' and not compat.has_11 then
-        config.code.border = 'thin'
-    end
-    if config.pipe_table.wrap and not compat.has_11 then
-        config.pipe_table.wrap = false
-    end
 
     -- override settings that are incompatible with other settings
     if config.indent.enabled then

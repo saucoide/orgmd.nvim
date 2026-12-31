@@ -2,6 +2,14 @@ local iter = require('orgmd.lib.iter')
 local log = require('orgmd.core.log')
 local state = require('orgmd.state')
 
+---@class (exact) orgmd.Handler
+---@field parse fun(ctx: orgmd.handler.Context): orgmd.Mark[]
+
+---@class (exact) orgmd.handler.Context
+---@field buf integer
+---@field root TSNode
+---@field last boolean
+
 ---@class orgmd.Handlers
 local M = {}
 
@@ -9,7 +17,6 @@ local M = {}
 ---@type table<string, orgmd.Handler>
 M.builtin = {
     html = require('orgmd.handler.html'),
-    latex = require('orgmd.handler.latex'),
     markdown = require('orgmd.handler.markdown'),
     markdown_inline = require('orgmd.handler.markdown_inline'),
     yaml = require('orgmd.handler.yaml'),
@@ -24,7 +31,7 @@ function M.run(context, parser)
         local root = tree:root()
         local language = language_tree:lang()
         if
-            (state.custom_handlers[language] or M.builtin[language])
+            M.builtin[language]
             and (state.nested or M.level(language_tree) == 1)
             and context.view:overlaps(root)
         then
@@ -39,7 +46,7 @@ function M.run(context, parser)
 
     -- languages that run later will have more complete state
     local languages = vim.tbl_keys(language_roots) ---@type string[]
-    local order = { latex = 10, markdown = 100 } ---@type table<string, integer>
+    local order = { markdown = 100 } ---@type table<string, integer>
     iter.list.sort(languages, function(language)
         return order[language] or 0
     end)
@@ -72,22 +79,12 @@ function M.level(tree)
     return result
 end
 
----Run custom & builtin handlers when available. Custom handler is always
----executed, builtin handler is skipped if custom does not specify extends.
 ---@private
 ---@param marks orgmd.Mark[]
 ---@param language string
 ---@param ctx orgmd.handler.Context
 function M.tree(marks, language, ctx)
     log.buf('trace', 'Language', ctx.buf, language)
-    local custom = state.custom_handlers[language]
-    if custom then
-        log.buf('trace', 'Handler', ctx.buf, 'custom')
-        vim.list_extend(marks, custom.parse(ctx))
-        if not custom.extends then
-            return
-        end
-    end
     local builtin = M.builtin[language]
     if builtin then
         log.buf('trace', 'Handler', ctx.buf, 'builtin')

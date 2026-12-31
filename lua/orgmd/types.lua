@@ -1,7 +1,6 @@
 ---@meta
 
 ---@class (exact) orgmd.UserConfig: orgmd.partial.UserConfig, orgmd.state.UserConfig
----@field preset? orgmd.config.Preset
 ---@field overrides? orgmd.overrides.UserConfig
 
 ---@class (exact) orgmd.partial.UserConfig: orgmd.base.UserConfig
@@ -17,7 +16,6 @@
 ---@field html? orgmd.html.UserConfig
 ---@field indent? orgmd.indent.UserConfig
 ---@field inline_highlight? orgmd.inline.highlight.UserConfig
----@field latex? orgmd.latex.UserConfig
 ---@field link? orgmd.link.UserConfig
 ---@field padding? orgmd.padding.UserConfig
 ---@field paragraph? orgmd.paragraph.UserConfig
@@ -40,8 +38,8 @@
 ---@field injections? orgmd.injection.UserConfigs
 ---@field patterns? orgmd.pattern.UserConfigs
 ---@field on? orgmd.on.UserConfig
----@field completions? orgmd.completions.UserConfig
----@field custom_handlers? table<string, orgmd.Handler>
+---@field fold? orgmd.fold.UserConfig
+---@field notes? orgmd.notes.UserConfig
 
 ---@class (exact) orgmd.anti.conceal.UserConfig
 ---@field enabled? boolean
@@ -131,19 +129,6 @@
 ---@field highlight_inline_right? string
 ---@field style? orgmd.code.Style
 
----@class (exact) orgmd.completions.UserConfig
----@field blink? orgmd.completion.UserConfig
----@field coq? orgmd.completion.UserConfig
----@field lsp? orgmd.completion.UserConfig
----@field filter? orgmd.completion.filter.UserConfig
-
----@class (exact) orgmd.completion.UserConfig
----@field enabled? boolean
-
----@class (exact) orgmd.completion.filter.UserConfig
----@field callout? fun(value: orgmd.callout.UserConfig): boolean
----@field checkbox? fun(value: orgmd.checkbox.custom.UserConfig): boolean
-
 ---@class (exact) orgmd.dash.UserConfig: orgmd.base.UserConfig
 ---@field icon? string
 ---@field width? orgmd.dash.Width
@@ -210,15 +195,6 @@
 ---@class (exact) orgmd.inline.highlight.custom.UserConfig
 ---@field prefix? string
 ---@field highlight? string
-
----@class (exact) orgmd.latex.UserConfig: orgmd.base.UserConfig
----@field converter? string|string[]
----@field inline? boolean
----@field block? boolean
----@field highlight? string
----@field position? orgmd.latex.Position
----@field top_pad? integer
----@field bottom_pad? integer
 
 ---@class (exact) orgmd.link.UserConfig: orgmd.base.UserConfig
 ---@field footnote? orgmd.link.footnote.UserConfig
@@ -319,5 +295,33 @@
 ---@class (exact) orgmd.window.UserConfig
 ---@field default? orgmd.option.Value
 ---@field rendered? orgmd.option.Value
+
+---@class (exact) orgmd.fold.UserConfig
+---@field enabled? boolean
+---@field initial? orgmd.fold.GlobalState
+---@field ellipsis? string
+---@field highlight? string
+---@field keymaps? orgmd.fold.keymaps.UserConfig
+
+---@class (exact) orgmd.fold.keymaps.UserConfig
+---@field cycle? string|false
+---@field cycle_global? string|false
+
+---@class (exact) orgmd.notes.UserConfig
+---@field enabled? boolean
+---@field directory? string
+---@field picker? orgmd.notes.PickerBackend
+---@field filename? string
+---@field extensions? string[]
+---@field template? string[]
+---@field keymaps? orgmd.notes.keymaps.UserConfig
+
+---@class (exact) orgmd.notes.keymaps.UserConfig
+---@field find? string|false
+---@field new? string|false
+---@field tags? string|false
+---@field search? string|false
+---@field tag_add? string|false
+---@field tag_remove? string|false
 
 ---@class (exact) orgmd.yaml.UserConfig: orgmd.base.UserConfig

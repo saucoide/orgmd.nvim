@@ -1,10 +1,6 @@
 ---@class orgmd.Compat
 local M = {}
 
-M.uv = vim.uv or vim.loop
-M.has_10 = vim.fn.has('nvim-0.10') == 1
-M.has_11 = vim.fn.has('nvim-0.11') == 1
-
 ---@param buf integer
 ---@param win integer
 ---@param extmarks orgmd.Extmark[]
@@ -46,20 +42,6 @@ function M.fix_lsp_window(buf, win, extmarks)
     if width <= vim.api.nvim_win_get_width(win) then
         env.win.set(win, 'wrap', false)
     end
-end
-
----@param cause string
-function M.release(cause)
-    local message = {
-        'saucoide/orgmd.nvim',
-        cause,
-        'you are running an old build of neovim that has now been released',
-        'your build does not have all the features that are in the release',
-        'update your build or switch to the release version',
-    }
-    vim.schedule(function()
-        vim.notify_once(table.concat(message, '\n'), vim.log.levels.ERROR)
-    end)
 end
 
 return M

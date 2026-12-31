@@ -108,4 +108,53 @@ function M.config()
     end
 end
 
+function M.fold_cycle()
+    require('orgmd.core.fold').cycle()
+end
+
+function M.fold_global()
+    require('orgmd.core.fold').cycle_global()
+end
+
+function M.fold_overview()
+    require('orgmd.core.fold').overview()
+end
+
+function M.fold_contents()
+    require('orgmd.core.fold').contents()
+end
+
+function M.fold_show_all()
+    require('orgmd.core.fold').show_all()
+end
+
+function M.note_find()
+    require('orgmd.notes').find()
+end
+
+---@param title? string
+---@param tags? string[]
+function M.note_new(title, tags)
+    require('orgmd.notes').new(title, tags)
+end
+
+---@param tag? string
+function M.note_tags(tag)
+    require('orgmd.notes').tags(tag)
+end
+
+---@param tag? string
+function M.note_tag_add(tag)
+    require('orgmd.notes').tag_add(tag)
+end
+
+---@param tag? string
+function M.note_tag_remove(tag)
+    require('orgmd.notes').tag_remove(tag)
+end
+
+function M.note_search()
+    require('orgmd.notes').search()
+end
+
 return M

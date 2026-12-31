@@ -42,9 +42,9 @@ M.colors = {
     Bullet          = 'Normal',
     Dash            = 'LineNr',
     Sign            = 'SignColumn',
-    Math            = '@markup.math',
     Indent          = 'Whitespace',
     HtmlComment     = '@comment',
+    FoldEllipsis    = 'Comment',
     -- Links
     Link            = '@markup.link.label.markdown_inline',
     LinkTitle       = '@markup.link.markdown_inline',

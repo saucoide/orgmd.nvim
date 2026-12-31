@@ -27,7 +27,6 @@ M.anti_conceal.element = {
     head_border = 'head_border',
     head_icon = 'head_icon',
     indent = 'indent',
-    latex = 'latex',
     link = 'link',
     quote = 'quote',
     sign = 'sign',
@@ -55,7 +54,6 @@ M.anti_conceal.default = {
     --   dash
     --   head_background, head_border, head_icon
     --   indent
-    --   latex
     --   link
     --   quote
     --   sign
@@ -593,62 +591,6 @@ function M.code.schema()
     })
 end
 
----@class orgmd.completions.Settings
-M.completions = {}
-
----@class (exact) orgmd.completions.Config
----@field blink orgmd.completion.Config
----@field coq orgmd.completion.Config
----@field lsp orgmd.completion.Config
----@field filter orgmd.completion.filter.Config
-
----@class (exact) orgmd.completion.Config
----@field enabled boolean
-
----@class (exact) orgmd.completion.filter.Config
----@field callout fun(value: orgmd.callout.Config): boolean
----@field checkbox fun(value: orgmd.checkbox.custom.Config): boolean
-
----@type orgmd.completions.Config
-M.completions.default = {
-    -- Settings for blink.cmp completions source
-    blink = { enabled = false },
-    -- Settings for coq_nvim completions source
-    coq = { enabled = false },
-    -- Settings for in-process language server completions
-    lsp = { enabled = false },
-    filter = {
-        callout = function()
-            -- example to exclude obsidian callouts
-            -- return value.category ~= 'obsidian'
-            return true
-        end,
-        checkbox = function()
-            return true
-        end,
-    },
-}
-
----@return orgmd.Schema
-function M.completions.schema()
-    ---@type orgmd.Schema
-    local completion = { record = { enabled = { type = 'boolean' } } }
-    ---@type orgmd.Schema
-    return {
-        record = {
-            blink = completion,
-            coq = completion,
-            lsp = completion,
-            filter = {
-                record = {
-                    callout = { type = 'function' },
-                    checkbox = { type = 'function' },
-                },
-            },
-        },
-    }
-end
-
 ---@class orgmd.dash.Settings
 M.dash = {}
 
@@ -748,37 +690,6 @@ function M.document.schema()
             },
         },
     })
-end
-
----@class orgmd.handlers.Settings
-M.handlers = {}
-
----@class (exact) orgmd.Handler
----@field extends? boolean
----@field parse fun(ctx: orgmd.handler.Context): orgmd.Mark[]
-
----@class (exact) orgmd.handler.Context
----@field buf integer
----@field root TSNode
----@field last boolean
-
----@type table<string, orgmd.Handler>
-M.handlers.default = {
-    -- Mapping from treesitter language to user defined handlers.
-    -- @see [Custom Handlers](doc/custom-handlers.md)
-}
-
----@return orgmd.Schema
-function M.handlers.schema()
-    ---@type orgmd.Schema
-    local handler = {
-        record = {
-            extends = { optional = true, type = 'boolean' },
-            parse = { type = 'function' },
-        },
-    }
-    ---@type orgmd.Schema
-    return { map = { { type = 'string' }, handler } }
 end
 
 ---@class orgmd.heading.Settings
@@ -1185,68 +1096,6 @@ function M.inline_highlight.schema()
     })
 end
 
----@class orgmd.latex.Settings
-M.latex = {}
-
----@class (exact) orgmd.latex.Config: orgmd.base.Config
----@field converter string|string[]
----@field inline boolean
----@field block boolean
----@field highlight string
----@field position orgmd.latex.Position
----@field top_pad integer
----@field bottom_pad integer
-
----@enum orgmd.latex.Position
-M.latex.position = {
-    above = 'above',
-    below = 'below',
-    center = 'center',
-    replace = 'replace',
-}
-
----@type orgmd.latex.Config
-M.latex.default = {
-    -- Turn on / off latex rendering.
-    enabled = true,
-    -- Additional modes to render latex.
-    render_modes = false,
-    -- Executable used to convert latex formula to rendered unicode.
-    -- If a list is provided the commands run in order until the first success.
-    converter = { 'utftex', 'latex2text' },
-    -- Render inline latex formulas.
-    inline = true,
-    -- Render block latex formulas.
-    block = true,
-    -- Highlight for latex blocks.
-    highlight = 'OrgmdMath',
-    -- Determines where latex formula is rendered relative to block.
-    -- | above   | above latex block                               |
-    -- | below   | below latex block                               |
-    -- | center  | centered with latex block (must be single line) |
-    -- | replace | replace latex block with rendered formula       |
-    position = 'center',
-    -- Number of empty lines above latex blocks.
-    top_pad = 0,
-    -- Number of empty lines below latex blocks.
-    bottom_pad = 0,
-}
-
----@return orgmd.Schema
-function M.latex.schema()
-    return M.base.schema({
-        converter = {
-            union = { { list = { type = 'string' } }, { type = 'string' } },
-        },
-        inline = { type = 'boolean' },
-        block = { type = 'boolean' },
-        highlight = { type = 'string' },
-        position = { enum = M.latex.position },
-        top_pad = { type = 'number' },
-        bottom_pad = { type = 'number' },
-    })
-end
-
 ---@class orgmd.link.Settings
 M.link = {}
 
@@ -1492,7 +1341,7 @@ M.overrides.default = {
     -- behavior. Values default to the top level configuration if no override is provided. Supports
     -- the following fields:
     --   enabled, render_modes, debounce, anti_conceal, bullet, callout, checkbox, code, dash,
-    --   document, heading, html, indent, inline_highlight, latex, link, padding, paragraph,
+    --   document, heading, html, indent, inline_highlight, link, padding, paragraph,
     --   pipe_table, quote, sign, win_options, yaml
 
     -- Override for different buflisted values, @see :h 'buflisted'.
@@ -1909,6 +1758,162 @@ function M.win_options.schema()
     local option = { record = { default = value, rendered = value } }
     ---@type orgmd.Schema
     return { map = { { type = 'string' }, option } }
+end
+
+---@class orgmd.fold.Settings
+M.fold = {}
+
+---@class (exact) orgmd.fold.Config
+---@field enabled boolean
+---@field initial orgmd.fold.GlobalState
+---@field ellipsis string
+---@field highlight string
+---@field keymaps orgmd.fold.keymaps.Config
+
+---@class (exact) orgmd.fold.keymaps.Config
+---@field cycle string|false
+---@field cycle_global string|false
+
+---@type orgmd.fold.Config
+M.fold.default = {
+    -- Turn on / off Emacs org-mode 3-way headline cycling.
+    enabled = true,
+    -- Initial headline visibility when opening a markdown buffer.
+    -- | show_all | expand everything                    |
+    -- | overview | show only top-level headlines        |
+    -- | contents | show all headlines, hide body text   |
+    initial = 'show_all',
+    -- Indicator appended inline to folded headings.
+    ellipsis = ' …',
+    -- Highlight for fold ellipsis indicator.
+    highlight = 'OrgmdFoldEllipsis',
+    -- Buffer-local normal-mode keymaps (set to false to disable).
+    keymaps = {
+        -- Local 3-way cycle: FOLDED -> CHILDREN -> SUBTREE.
+        cycle = '<Tab>',
+        -- Global 3-way cycle: OVERVIEW -> CONTENTS -> SHOW ALL.
+        cycle_global = '<S-Tab>',
+    },
+}
+
+---@return orgmd.Schema
+function M.fold.schema()
+    ---@type orgmd.Schema
+    local keymap = { union = { { type = 'string' }, { enum = { false } } } }
+    ---@type orgmd.Schema
+    return {
+        record = {
+            enabled = { type = 'boolean' },
+            initial = { enum = { 'show_all', 'overview', 'contents' } },
+            ellipsis = { type = 'string' },
+            highlight = { type = 'string' },
+            keymaps = {
+                record = {
+                    cycle = keymap,
+                    cycle_global = keymap,
+                },
+            },
+        },
+    }
+end
+
+---@class orgmd.notes.Settings
+M.notes = {}
+
+---@class (exact) orgmd.notes.Config
+---@field enabled boolean
+---@field directory string
+---@field picker orgmd.notes.PickerBackend
+---@field filename string
+---@field extensions string[]
+---@field template string[]
+---@field keymaps orgmd.notes.keymaps.Config
+
+---@class (exact) orgmd.notes.keymaps.Config
+---@field find string|false
+---@field new string|false
+---@field tags string|false
+---@field search string|false
+---@field tag_add string|false
+---@field tag_remove string|false
+
+---@type orgmd.notes.Config
+M.notes.default = {
+    -- Turn on / off note taking, tagging, and searching.
+    enabled = true,
+    -- Root directory for notes (supports ~ expansion).
+    directory = '~/notes',
+    -- Picker backend to use for finding notes, tags, and grep.
+    -- | auto      | detect snacks, telescope, fzf-lua, mini.pick, or vim.ui.select |
+    -- | snacks    | snacks.picker                                                  |
+    -- | telescope | telescope.nvim                                                 |
+    -- | fzf-lua   | fzf-lua                                                        |
+    -- | mini.pick | mini.pick                                                      |
+    -- | select    | builtin vim.ui.select                                          |
+    picker = 'auto',
+    -- Filename template for new notes.
+    -- Placeholders: ${timestamp}, ${date}, ${slug}
+    filename = '${timestamp}-${slug}.md',
+    -- File extensions indexed as notes.
+    extensions = { '.md' },
+    -- Template lines for newly created notes.
+    -- Placeholders: ${title}, ${date}, ${datetime}, ${timestamp}, ${slug}, ${tags}
+    template = {
+        '---',
+        'title: ${title}',
+        'date: ${date}',
+        'tags: [${tags}]',
+        '---',
+        '',
+        '# ${title}',
+        '',
+    },
+    -- Normal-mode keymaps (set any to false to disable).
+    -- find, new, tags, search are global; tag_add and tag_remove are buffer-local.
+    keymaps = {
+        find = '<leader>nf',
+        new = '<leader>nn',
+        tags = '<leader>nt',
+        search = '<leader>ns',
+        tag_add = '<leader>na',
+        tag_remove = '<leader>nr',
+    },
+}
+
+---@return orgmd.Schema
+function M.notes.schema()
+    ---@type orgmd.Schema
+    local keymap = { union = { { type = 'string' }, { enum = { false } } } }
+    ---@type orgmd.Schema
+    return {
+        record = {
+            enabled = { type = 'boolean' },
+            directory = { type = 'string' },
+            picker = {
+                enum = {
+                    'auto',
+                    'snacks',
+                    'telescope',
+                    'fzf-lua',
+                    'mini.pick',
+                    'select',
+                },
+            },
+            filename = { type = 'string' },
+            extensions = { list = { type = 'string' } },
+            template = { list = { type = 'string' } },
+            keymaps = {
+                record = {
+                    find = keymap,
+                    new = keymap,
+                    tags = keymap,
+                    search = keymap,
+                    tag_add = keymap,
+                    tag_remove = keymap,
+                },
+            },
+        },
+    }
 end
 
 ---@class orgmd.yaml.Settings

@@ -25,14 +25,15 @@ function M.setup(config)
     M.injections = config.injections
     M.patterns = config.patterns
     M.on = config.on
-    M.completions = config.completions
-    M.custom_handlers = config.custom_handlers
+    M.fold = config.fold
+    M.notes = config.notes
 
     -- reset cache
     M.cache = {}
 
     require('orgmd.core.ts').setup()
     require('orgmd.core.ui').setup()
+    require('orgmd.notes').setup()
 end
 
 ---@param buf integer
@@ -53,15 +54,6 @@ end
 
 function M.attach()
     require('orgmd.core.ts').init()
-    if M.completions.lsp.enabled then
-        require('orgmd.integ.lsp').init()
-    elseif M.completions.blink.enabled then
-        require('orgmd.integ.blink').init()
-    elseif M.completions.coq.enabled then
-        require('orgmd.integ.coq').init()
-    else
-        require('orgmd.integ.cmp').init()
-    end
 end
 
 ---@param amount integer
@@ -89,7 +81,6 @@ function M.validate()
     return require('orgmd.debug.schema').validate(
         M.config,
         Config.schema({
-            preset = { enum = { 'none', 'lazy', 'obsidian' } },
             log_level = {
                 enum = { 'trace', 'debug', 'info', 'warn', 'error', 'off' },
             },
@@ -103,9 +94,9 @@ function M.validate()
             injections = settings.injections.schema(),
             patterns = settings.patterns.schema(),
             on = settings.on.schema(),
-            completions = settings.completions.schema(),
             overrides = settings.overrides.schema(),
-            custom_handlers = settings.handlers.schema(),
+            fold = settings.fold.schema(),
+            notes = settings.notes.schema(),
         })
     )
 end

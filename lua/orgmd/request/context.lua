@@ -10,7 +10,6 @@ local str = require('orgmd.lib.str')
 ---@field conceal orgmd.request.Conceal
 ---@field highlights orgmd.request.Highlights
 ---@field inline orgmd.request.Inline
----@field latex orgmd.request.Latex
 ---@field used orgmd.request.Used
 local Context = {}
 Context.__index = Context
@@ -32,7 +31,6 @@ function Context.new(buf, win, config, view)
     self.highlights =
         require('orgmd.request.highlights').new(buf, view)
     self.inline = require('orgmd.request.inline').new()
-    self.latex = require('orgmd.request.latex').new()
     self.used = require('orgmd.request.used').new()
     return self
 end

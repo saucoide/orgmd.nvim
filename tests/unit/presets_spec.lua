@@ -8,26 +8,6 @@ describe('presets', function()
         assert.same(expected, actual)
     end
 
-    it('overlap', function()
-        validate({
-            preset = 'lazy',
-            code = { style = 'normal' },
-        }, {
-            file_types = { 'markdown', 'norg', 'rmd', 'org', 'codecompanion' },
-            code = {
-                sign = false,
-                width = 'block',
-                right_pad = 1,
-                language = false,
-            },
-            heading = {
-                sign = false,
-                icons = {},
-            },
-            checkbox = { enabled = false },
-        })
-    end)
-
     it('override', function()
         validate({
             code = { style = 'none' },

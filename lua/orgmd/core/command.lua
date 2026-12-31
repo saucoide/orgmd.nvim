@@ -6,6 +6,10 @@ local plugin = 'orgmd.nvim'
 local method_args = {
     set = 'boolean',
     set_buf = 'boolean',
+    note_new = 'string',
+    note_tags = 'string',
+    note_tag_add = 'string',
+    note_tag_remove = 'string',
 }
 ---@type string[]
 local code_only = { 'render' }
@@ -69,20 +73,20 @@ end
 ---@param fargs string[]
 ---@return string?
 function M.run(fargs)
-    if #fargs > 2 then
-        return ('invalid # arguments - %d'):format(#fargs)
-    end
     local method = fargs[1] or 'enable'
-    local command = api[method] --[[@as fun(enable?: boolean)?]]
+    local command = api[method] --[[@as fun(value?: any)?]]
     if not command or vim.tbl_contains(code_only, method) then
         return ('invalid command - %s'):format(method)
     end
-    if #fargs == 2 then
+    if #fargs >= 2 then
         local arg = method_args[method]
-        local value = fargs[2]
         if not arg then
             return ('no arguments allowed - %s'):format(method)
         elseif arg == 'boolean' then
+            if #fargs > 2 then
+                return ('invalid # arguments - %d'):format(#fargs)
+            end
+            local value = fargs[2]
             if value == 'true' then
                 command(true)
             elseif value == 'false' then
@@ -90,6 +94,9 @@ function M.run(fargs)
             else
                 return ('invalid argument - %s(%s)'):format(method, value)
             end
+        elseif arg == 'string' then
+            local value = table.concat(fargs, ' ', 2)
+            command(value)
         else
             return ('bug unhandled type - %s'):format(arg)
         end

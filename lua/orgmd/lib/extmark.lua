@@ -56,8 +56,11 @@ function Extmark:show(ns, buf)
     if ok then
         self.id = id
     else
-        local compat = require('orgmd.lib.compat')
-        compat.release(('nvim_buf_set_extmark error (%s)'):format(id))
+        require('orgmd.core.log').add(
+            'error',
+            'Extmark',
+            ('nvim_buf_set_extmark error (%s)'):format(id)
+        )
     end
 end
 

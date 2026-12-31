@@ -83,7 +83,6 @@ describe('state', function()
             anti_conceal = { ignore = { additional = true } },
             callout = { note = { additional = true } },
             checkbox = { checked = { additional = true } },
-            latex = { additional = true },
             overrides = {
                 additional = true,
                 buftype = { nofile = { additional = true } },
@@ -94,7 +93,6 @@ describe('state', function()
             'anti_conceal.ignore.additional - expected: nil, got: boolean',
             'callout.note.additional - expected: nil, got: boolean',
             'checkbox.checked.additional - expected: nil, got: boolean',
-            'latex.additional - expected: nil, got: boolean',
             'overrides.additional - expected: nil, got: boolean',
             'overrides.buftype.nofile.additional - expected: nil, got: boolean',
         }
@@ -110,9 +108,6 @@ describe('state', function()
                 b = 'invalid',
             },
             checkbox = { checked = false, unchecked = { icon = false } },
-            custom_handlers = {
-                markdown = { extends = 'invalid', parse = 'invalid' },
-            },
             debounce = {},
             enabled = 'invalid',
             file_types = { other = false },
@@ -129,7 +124,6 @@ describe('state', function()
                 filetype = 'invalid',
             },
             padding = { highlight = true },
-            preset = 'invalid',
             render_modes = 'invalid',
         }
         local expected = {
@@ -139,8 +133,6 @@ describe('state', function()
             'callout.b - expected: table, got: string',
             'checkbox.checked - expected: table, got: boolean',
             'checkbox.unchecked.icon - expected: string, got: boolean',
-            'custom_handlers.markdown.extends - expected: boolean?, got: string',
-            'custom_handlers.markdown.parse - expected: function, got: string',
             'debounce - expected: number, got: table',
             'enabled - expected: boolean, got: string',
             'file_types.other - expected: nil, got: boolean',
@@ -153,7 +145,6 @@ describe('state', function()
             'overrides.buftype.other - expected: table?, got: boolean',
             'overrides.filetype - expected: map<string, table>?, got: string',
             'padding.highlight - expected: string, got: boolean',
-            'preset - expected: "lazy"|"none"|"obsidian", got: "invalid"',
             'render_modes - expected: string[]|boolean, got: "invalid"',
         }
         validate(config, expected)

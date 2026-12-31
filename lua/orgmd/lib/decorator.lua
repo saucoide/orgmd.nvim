@@ -1,5 +1,4 @@
 local Extmark = require('orgmd.lib.extmark')
-local compat = require('orgmd.lib.compat')
 local replacements = require('orgmd.lib.replacements')
 
 ---@class orgmd.Decorator
@@ -17,7 +16,7 @@ Decorator.__index = Decorator
 function Decorator.new(buf)
     local self = setmetatable({}, Decorator)
     self.buf = buf
-    self.timer = assert(compat.uv.new_timer())
+    self.timer = assert(vim.uv.new_timer())
     self.marks = {}
     self.generated = {}
     self.tick = nil
