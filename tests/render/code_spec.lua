@@ -37,7 +37,7 @@ describe('code', function()
 
     local width = { 30, 16, 16, 22 + tab }
 
-    ---@return render.md.test.Marks
+    ---@return orgmd.test.Marks
     local function shared()
         local marks, row = util.marks(), util.row()
 
@@ -154,7 +154,7 @@ describe('code', function()
         marks:add(row:get(0), 2, util.code.hide(w2))
         marks:add(row:get(1), 0, {
             priority = 100,
-            virt_text = { { '  ', 'RmPadding' }, { '  ', 'RmCode' } },
+            virt_text = { { '  ', 'OmPadding' }, { '  ', 'OmCode' } },
             virt_text_pos = 'inline',
         })
         marks:add(row:get(0), 0, util.code.hide(w2))

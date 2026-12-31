@@ -11,12 +11,12 @@ describe('footnote', function()
         })
         local marks = util.marks()
         marks:add({ 0, 0 }, { 14, 23 }, {
-            virt_text = { { '󰯔 ¹ ᴵⁿᶠᵒ', 'RmLink' } },
+            virt_text = { { '󰯔 ¹ ᴵⁿᶠᵒ', 'OmLink' } },
             virt_text_pos = 'inline',
             conceal = '',
         })
         marks:add({ 2, 2 }, { 0, 9 }, {
-            virt_text = { { '󰯔 ¹ ᴵⁿᶠᵒ', 'RmLink' } },
+            virt_text = { { '󰯔 ¹ ᴵⁿᶠᵒ', 'OmLink' } },
             virt_text_pos = 'inline',
             conceal = '',
         })
@@ -35,12 +35,12 @@ describe('footnote', function()
         })
         local marks = util.marks()
         marks:add({ 0, 0 }, { 14, 18 }, {
-            virt_text = { { '󰯔 ¹', 'RmLink' } },
+            virt_text = { { '󰯔 ¹', 'OmLink' } },
             virt_text_pos = 'inline',
             conceal = '',
         })
         marks:add({ 2, 2 }, { 0, 4 }, {
-            virt_text = { { '󰯔 ¹', 'RmLink' } },
+            virt_text = { { '󰯔 ¹', 'OmLink' } },
             virt_text_pos = 'inline',
             conceal = '',
         })

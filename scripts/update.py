@@ -157,14 +157,14 @@ def update_handlers(root: Path) -> None:
     ]
     lua_types = {lua_type.name(): lua_type for lua_type in get_lua_types(files)}
     names = [
-        "render.md.Handler",
-        "render.md.handler.Context",
-        "render.md.Mark",
-        "render.md.mark.Conceal",
-        "render.md.mark.Opts",
-        "render.md.mark.Line",
-        "render.md.mark.Text",
-        "render.md.mark.Hl",
+        "orgmd.Handler",
+        "orgmd.handler.Context",
+        "orgmd.Mark",
+        "orgmd.mark.Conceal",
+        "orgmd.mark.Opts",
+        "orgmd.mark.Line",
+        "orgmd.mark.Text",
+        "orgmd.mark.Hl",
     ]
     sections = [lua_types[name].to_str() for name in names]
 

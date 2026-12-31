@@ -1,4 +1,4 @@
-# render-markdown.nvim
+# orgmd.nvim
 
 Improve viewing Markdown in Neovim
 
@@ -76,68 +76,60 @@ vim.pack.add({
     'https://github.com/nvim-mini/mini.nvim',            -- if you use the mini.nvim suite
     -- 'https://github.com/nvim-mini/mini.icons',        -- if you use standalone mini plugins
     -- 'https://github.com/nvim-tree/nvim-web-devicons', -- if you prefer nvim-web-devicons
-    'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+    'https://github.com/saucoide/orgmd.nvim',
 })
-require('render-markdown').setup({}) -- only mandatory if you want to set custom options
+require('orgmd').setup({}) -- only mandatory if you want to set custom options
 ```
 
 ## lazy.nvim
 
 ```lua
 {
-    'MeanderingProgrammer/render-markdown.nvim',
+    'saucoide/orgmd.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },            -- if you use the mini.nvim suite
     -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },        -- if you use standalone mini plugins
     -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
-    ---@module 'render-markdown'
-    ---@type render.md.UserConfig
+    ---@module 'orgmd'
+    ---@type orgmd.UserConfig
     opts = {},
 }
-```
-
-## rocks.nvim
-
-This plugin is available on [LuaRocks](https://luarocks.org/modules/MeanderingProgrammer/render-markdown.nvim)
-
-```vim
-:Rocks install render-markdown.nvim
 ```
 
 ## packer.nvim
 
 ```lua
 use({
-    'MeanderingProgrammer/render-markdown.nvim',
+    'saucoide/orgmd.nvim',
     after = { 'nvim-treesitter' },
     requires = { 'nvim-mini/mini.nvim', opt = true },            -- if you use the mini.nvim suite
     -- requires = { 'nvim-mini/mini.icons', opt = true },        -- if you use standalone mini plugins
     -- requires = { 'nvim-tree/nvim-web-devicons', opt = true }, -- if you prefer nvim-web-devicons
     config = function()
-        require('render-markdown').setup({})
+        require('orgmd').setup({})
     end,
 })
 ```
 
 # Commands
 
-| Command                         | Lua Function                                | Description                                       |
-| ------------------------------- | ------------------------------------------- | ------------------------------------------------- |
-| `:RenderMarkdown`               | `require('render-markdown').enable()`       | Alias for `enable`                                |
-| `:RenderMarkdown enable`        | `require('render-markdown').enable()`       | Alias for `set(true)`                             |
-| `:RenderMarkdown buf_enable`    | `require('render-markdown').buf_enable()`   | Alias for `set_buf(true)`                         |
-| `:RenderMarkdown disable`       | `require('render-markdown').disable()`      | Alias for `set(false)`                            |
-| `:RenderMarkdown buf_disable`   | `require('render-markdown').buf_disable()`  | Alias for `set_buf(false)`                        |
-| `:RenderMarkdown toggle`        | `require('render-markdown').toggle()`       | Alias for `set()`                                 |
-| `:RenderMarkdown buf_toggle`    | `require('render-markdown').buf_toggle()`   | Alias for `set_buf()`                             |
-| `:RenderMarkdown get`           | `require('render-markdown').get()`          | Return current state                              |
-| `:RenderMarkdown set bool?`     | `require('render-markdown').set(bool?)`     | Sets state, `nil` to toggle                       |
-| `:RenderMarkdown set_buf bool?` | `require('render-markdown').set_buf(bool?)` | Sets state for current buffer, `nil` to toggle    |
-| `:RenderMarkdown preview`       | `require('render-markdown').preview()`      | Show rendered buffer to the side                  |
-| `:RenderMarkdown log`           | `require('render-markdown').log()`          | Opens the log file for this plugin                |
-| `:RenderMarkdown expand`        | `require('render-markdown').expand()`       | Increase anti-conceal margin above and below by 1 |
-| `:RenderMarkdown contract`      | `require('render-markdown').contract()`     | Decrease anti-conceal margin above and below by 1 |
-| `:RenderMarkdown debug`         | `require('render-markdown').debug()`        | Prints information about marks on current line    |
-| `:RenderMarkdown config`        | `require('render-markdown').config()`       | Prints difference between config and default      |
+| Command                | Lua Function                      | Description                                       |
+| ---------------------- | --------------------------------- | ------------------------------------------------- |
+| `:Orgmd`               | `require('orgmd').enable()`       | Alias for `enable`                                |
+| `:Orgmd enable`        | `require('orgmd').enable()`       | Alias for `set(true)`                             |
+| `:Orgmd buf_enable`    | `require('orgmd').buf_enable()`   | Alias for `set_buf(true)`                         |
+| `:Orgmd disable`       | `require('orgmd').disable()`      | Alias for `set(false)`                            |
+| `:Orgmd buf_disable`   | `require('orgmd').buf_disable()`  | Alias for `set_buf(false)`                        |
+| `:Orgmd toggle`        | `require('orgmd').toggle()`       | Alias for `set()`                                 |
+| `:Orgmd buf_toggle`    | `require('orgmd').buf_toggle()`   | Alias for `set_buf()`                             |
+| `:Orgmd get`           | `require('orgmd').get()`          | Return current state                              |
+| `:Orgmd set bool?`     | `require('orgmd').set(bool?)`     | Sets state, `nil` to toggle                       |
+| `:Orgmd set_buf bool?` | `require('orgmd').set_buf(bool?)` | Sets state for current buffer, `nil` to toggle    |
+| `:Orgmd preview`       | `require('orgmd').preview()`      | Show rendered buffer to the side                  |
+| `:Orgmd log`           | `require('orgmd').log()`          | Opens the log file for this plugin                |
+| `:Orgmd expand`        | `require('orgmd').expand()`       | Increase anti-conceal margin above and below by 1 |
+| `:Orgmd contract`      | `require('orgmd').contract()`     | Decrease anti-conceal margin above and below by 1 |
+| `:Orgmd debug`         | `require('orgmd').debug()`        | Prints information about marks on current line    |
+| `:Orgmd config`        | `require('orgmd').config()`       | Prints difference between config and default      |
 
 # Completions
 
@@ -152,7 +144,7 @@ enabled with no additional configuration, assuming you have general LSP completi
 Works automatically with `nvim-cmp` and `blink.cmp`.
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     completions = { lsp = { enabled = true } },
 })
 ```
@@ -160,7 +152,7 @@ require('render-markdown').setup({
 ## coq_nvim
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     completions = { coq = { enabled = true } },
 })
 ```
@@ -181,7 +173,7 @@ Some of the more useful fields are discussed further down.
 <summary>Default Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     -- Whether markdown should be rendered by default.
     enabled = true,
     -- Vim modes that will show a rendered view of the markdown file, :h mode(), for all enabled
@@ -197,7 +189,7 @@ require('render-markdown').setup({
     -- | lazy     | will attempt to stay up to date with LazyVim configuration |
     -- | none     | does nothing                                               |
     preset = 'none',
-    -- The level of logs to write to file: vim.fn.stdpath('state') .. '/render-markdown.log'.
+    -- The level of logs to write to file: vim.fn.stdpath('state') .. '/orgmd.log'.
     -- Only intended to be used for plugin development / debugging.
     log_level = 'error',
     -- Print runtime of main update method.
@@ -281,7 +273,7 @@ require('render-markdown').setup({
     },
     padding = {
         -- Highlight to use when adding whitespace, should blend in with background.
-        highlight = 'RenderMarkdownPadding',
+        highlight = 'OrgmdPadding',
     },
     latex = {
         -- Turn on / off latex rendering.
@@ -296,7 +288,7 @@ require('render-markdown').setup({
         -- Render block latex formulas.
         block = true,
         -- Highlight for latex blocks.
-        highlight = 'RenderMarkdownMath',
+        highlight = 'OrgmdMath',
         -- Determines where latex formula is rendered relative to block.
         -- | above   | above latex block                               |
         -- | below   | below latex block                               |
@@ -400,22 +392,22 @@ require('render-markdown').setup({
         -- Highlight for the heading icon and extends through the entire line.
         -- Output is evaluated by `clamp(value, context.level)`.
         backgrounds = {
-            'RenderMarkdownH1Bg',
-            'RenderMarkdownH2Bg',
-            'RenderMarkdownH3Bg',
-            'RenderMarkdownH4Bg',
-            'RenderMarkdownH5Bg',
-            'RenderMarkdownH6Bg',
+            'OrgmdH1Bg',
+            'OrgmdH2Bg',
+            'OrgmdH3Bg',
+            'OrgmdH4Bg',
+            'OrgmdH5Bg',
+            'OrgmdH6Bg',
         },
         -- Highlight for the heading and sign icons.
         -- Output is evaluated using the same logic as 'backgrounds'.
         foregrounds = {
-            'RenderMarkdownH1',
-            'RenderMarkdownH2',
-            'RenderMarkdownH3',
-            'RenderMarkdownH4',
-            'RenderMarkdownH5',
-            'RenderMarkdownH6',
+            'OrgmdH1',
+            'OrgmdH2',
+            'OrgmdH3',
+            'OrgmdH4',
+            'OrgmdH5',
+            'OrgmdH6',
         },
         -- Define custom heading patterns which allow you to override various properties based on
         -- the contents of a heading.
@@ -523,17 +515,17 @@ require('render-markdown').setup({
         -- Priority to assign to code background highlight.
         priority = 140,
         -- Highlight for code blocks.
-        highlight = 'RenderMarkdownCode',
+        highlight = 'OrgmdCode',
         -- Highlight for code info section, after the language.
-        highlight_info = 'RenderMarkdownCodeInfo',
+        highlight_info = 'OrgmdCodeInfo',
         -- Highlight for language, overrides icon provider value.
         highlight_language = nil,
         -- Highlight for border, use false to add no highlight.
-        highlight_border = 'RenderMarkdownCodeBorder',
+        highlight_border = 'OrgmdCodeBorder',
         -- Highlight for language, used if icon provider does not have a value.
-        highlight_fallback = 'RenderMarkdownCodeFallback',
+        highlight_fallback = 'OrgmdCodeFallback',
         -- Highlight for inline code.
-        highlight_inline = 'RenderMarkdownCodeInline',
+        highlight_inline = 'OrgmdCodeInline',
         -- Highlight for inline code left icon, default to reverse of highlight_inline.
         highlight_inline_left = nil,
         -- Highlight for inline code right icon, default to reverse of highlight_inline.
@@ -569,7 +561,7 @@ require('render-markdown').setup({
         -- Priority to assign to dash.
         priority = nil,
         -- Highlight for the whole line generated from the icon.
-        highlight = 'RenderMarkdownDash',
+        highlight = 'OrgmdDash',
     },
     document = {
         -- Turn on / off document rendering.
@@ -620,7 +612,7 @@ require('render-markdown').setup({
         right_pad = 0,
         -- Highlight for the bullet icon.
         -- Output is evaluated using the same logic as 'icons'.
-        highlight = 'RenderMarkdownBullet',
+        highlight = 'OrgmdBullet',
         -- Highlight for item associated with the bullet point.
         -- Output is evaluated using the same logic as 'icons'.
         scope_highlight = {},
@@ -645,7 +637,7 @@ require('render-markdown').setup({
             -- Replaces '[ ]' of 'task_list_marker_unchecked'.
             icon = '󰄱 ',
             -- Highlight for the unchecked icon.
-            highlight = 'RenderMarkdownUnchecked',
+            highlight = 'OrgmdUnchecked',
             -- Highlight for item associated with unchecked checkbox.
             scope_highlight = nil,
         },
@@ -653,7 +645,7 @@ require('render-markdown').setup({
             -- Replaces '[x]' of 'task_list_marker_checked'.
             icon = '󰱒 ',
             -- Highlight for the checked icon.
-            highlight = 'RenderMarkdownChecked',
+            highlight = 'OrgmdChecked',
             -- Highlight for item associated with checked checkbox.
             scope_highlight = nil,
         },
@@ -666,7 +658,7 @@ require('render-markdown').setup({
         -- | scope_highlight | optional highlight for item associated with custom checkbox |
         -- stylua: ignore
         custom = {
-            todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'RenderMarkdownTodo', scope_highlight = nil },
+            todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'OrgmdTodo', scope_highlight = nil },
         },
         -- Priority to assign to scope highlight.
         scope_priority = nil,
@@ -690,12 +682,12 @@ require('render-markdown').setup({
         -- Highlight for the quote icon.
         -- If a list is provided output is evaluated by `cycle(value, level)`.
         highlight = {
-            'RenderMarkdownQuote1',
-            'RenderMarkdownQuote2',
-            'RenderMarkdownQuote3',
-            'RenderMarkdownQuote4',
-            'RenderMarkdownQuote5',
-            'RenderMarkdownQuote6',
+            'OrgmdQuote1',
+            'OrgmdQuote2',
+            'OrgmdQuote3',
+            'OrgmdQuote4',
+            'OrgmdQuote5',
+            'OrgmdQuote6',
         },
     },
     render = {
@@ -750,9 +742,9 @@ require('render-markdown').setup({
         -- Gets placed in delimiter row for each column, position is based on alignment.
         alignment_indicator = '━',
         -- Highlight for table heading, delimiter, and the line above.
-        head = 'RenderMarkdownTableHead',
+        head = 'OrgmdTableHead',
         -- Highlight for everything else, main table rows and the line below.
-        row = 'RenderMarkdownTableRow',
+        row = 'OrgmdTableRow',
         -- Determines how the table as a whole is rendered.
         -- | none   | { enabled = false }        |
         -- | normal | { border_enabled = false } |
@@ -768,34 +760,34 @@ require('render-markdown').setup({
         -- | quote_icon | optional override for quote.icon value for individual callout       |
         -- | category   | optional metadata useful for filtering                              |
 
-        note      = { raw = '[!NOTE]',      rendered = '󰋽 Note',      highlight = 'RenderMarkdownInfo',    category = 'github'   },
-        tip       = { raw = '[!TIP]',       rendered = '󰌶 Tip',       highlight = 'RenderMarkdownSuccess', category = 'github'   },
-        important = { raw = '[!IMPORTANT]', rendered = '󰅾 Important', highlight = 'RenderMarkdownHint',    category = 'github'   },
-        warning   = { raw = '[!WARNING]',   rendered = '󰀪 Warning',   highlight = 'RenderMarkdownWarn',    category = 'github'   },
-        caution   = { raw = '[!CAUTION]',   rendered = '󰳦 Caution',   highlight = 'RenderMarkdownError',   category = 'github'   },
+        note      = { raw = '[!NOTE]',      rendered = '󰋽 Note',      highlight = 'OrgmdInfo',    category = 'github'   },
+        tip       = { raw = '[!TIP]',       rendered = '󰌶 Tip',       highlight = 'OrgmdSuccess', category = 'github'   },
+        important = { raw = '[!IMPORTANT]', rendered = '󰅾 Important', highlight = 'OrgmdHint',    category = 'github'   },
+        warning   = { raw = '[!WARNING]',   rendered = '󰀪 Warning',   highlight = 'OrgmdWarn',    category = 'github'   },
+        caution   = { raw = '[!CAUTION]',   rendered = '󰳦 Caution',   highlight = 'OrgmdError',   category = 'github'   },
         -- Obsidian: https://help.obsidian.md/Editing+and+formatting/Callouts
-        abstract  = { raw = '[!ABSTRACT]',  rendered = '󰨸 Abstract',  highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        summary   = { raw = '[!SUMMARY]',   rendered = '󰨸 Summary',   highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        tldr      = { raw = '[!TLDR]',      rendered = '󰨸 Tldr',      highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        info      = { raw = '[!INFO]',      rendered = '󰋽 Info',      highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        todo      = { raw = '[!TODO]',      rendered = '󰗡 Todo',      highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        hint      = { raw = '[!HINT]',      rendered = '󰌶 Hint',      highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        success   = { raw = '[!SUCCESS]',   rendered = '󰄬 Success',   highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        check     = { raw = '[!CHECK]',     rendered = '󰄬 Check',     highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        done      = { raw = '[!DONE]',      rendered = '󰄬 Done',      highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        question  = { raw = '[!QUESTION]',  rendered = '󰘥 Question',  highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        help      = { raw = '[!HELP]',      rendered = '󰘥 Help',      highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        faq       = { raw = '[!FAQ]',       rendered = '󰘥 Faq',       highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        attention = { raw = '[!ATTENTION]', rendered = '󰀪 Attention', highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        failure   = { raw = '[!FAILURE]',   rendered = '󰅖 Failure',   highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        fail      = { raw = '[!FAIL]',      rendered = '󰅖 Fail',      highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        missing   = { raw = '[!MISSING]',   rendered = '󰅖 Missing',   highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        danger    = { raw = '[!DANGER]',    rendered = '󱐌 Danger',    highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        error     = { raw = '[!ERROR]',     rendered = '󱐌 Error',     highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        bug       = { raw = '[!BUG]',       rendered = '󰨰 Bug',       highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        example   = { raw = '[!EXAMPLE]',   rendered = '󰉹 Example',   highlight = 'RenderMarkdownHint' ,   category = 'obsidian' },
-        quote     = { raw = '[!QUOTE]',     rendered = '󱆨 Quote',     highlight = 'RenderMarkdownQuote',   category = 'obsidian' },
-        cite      = { raw = '[!CITE]',      rendered = '󱆨 Cite',      highlight = 'RenderMarkdownQuote',   category = 'obsidian' },
+        abstract  = { raw = '[!ABSTRACT]',  rendered = '󰨸 Abstract',  highlight = 'OrgmdInfo',    category = 'obsidian' },
+        summary   = { raw = '[!SUMMARY]',   rendered = '󰨸 Summary',   highlight = 'OrgmdInfo',    category = 'obsidian' },
+        tldr      = { raw = '[!TLDR]',      rendered = '󰨸 Tldr',      highlight = 'OrgmdInfo',    category = 'obsidian' },
+        info      = { raw = '[!INFO]',      rendered = '󰋽 Info',      highlight = 'OrgmdInfo',    category = 'obsidian' },
+        todo      = { raw = '[!TODO]',      rendered = '󰗡 Todo',      highlight = 'OrgmdInfo',    category = 'obsidian' },
+        hint      = { raw = '[!HINT]',      rendered = '󰌶 Hint',      highlight = 'OrgmdSuccess', category = 'obsidian' },
+        success   = { raw = '[!SUCCESS]',   rendered = '󰄬 Success',   highlight = 'OrgmdSuccess', category = 'obsidian' },
+        check     = { raw = '[!CHECK]',     rendered = '󰄬 Check',     highlight = 'OrgmdSuccess', category = 'obsidian' },
+        done      = { raw = '[!DONE]',      rendered = '󰄬 Done',      highlight = 'OrgmdSuccess', category = 'obsidian' },
+        question  = { raw = '[!QUESTION]',  rendered = '󰘥 Question',  highlight = 'OrgmdWarn',    category = 'obsidian' },
+        help      = { raw = '[!HELP]',      rendered = '󰘥 Help',      highlight = 'OrgmdWarn',    category = 'obsidian' },
+        faq       = { raw = '[!FAQ]',       rendered = '󰘥 Faq',       highlight = 'OrgmdWarn',    category = 'obsidian' },
+        attention = { raw = '[!ATTENTION]', rendered = '󰀪 Attention', highlight = 'OrgmdWarn',    category = 'obsidian' },
+        failure   = { raw = '[!FAILURE]',   rendered = '󰅖 Failure',   highlight = 'OrgmdError',   category = 'obsidian' },
+        fail      = { raw = '[!FAIL]',      rendered = '󰅖 Fail',      highlight = 'OrgmdError',   category = 'obsidian' },
+        missing   = { raw = '[!MISSING]',   rendered = '󰅖 Missing',   highlight = 'OrgmdError',   category = 'obsidian' },
+        danger    = { raw = '[!DANGER]',    rendered = '󱐌 Danger',    highlight = 'OrgmdError',   category = 'obsidian' },
+        error     = { raw = '[!ERROR]',     rendered = '󱐌 Error',     highlight = 'OrgmdError',   category = 'obsidian' },
+        bug       = { raw = '[!BUG]',       rendered = '󰨰 Bug',       highlight = 'OrgmdError',   category = 'obsidian' },
+        example   = { raw = '[!EXAMPLE]',   rendered = '󰉹 Example',   highlight = 'OrgmdHint' ,   category = 'obsidian' },
+        quote     = { raw = '[!QUOTE]',     rendered = '󱆨 Quote',     highlight = 'OrgmdQuote',   category = 'obsidian' },
+        cite      = { raw = '[!CITE]',      rendered = '󱆨 Cite',      highlight = 'OrgmdQuote',   category = 'obsidian' },
     },
     link = {
         -- Turn on / off inline link icon rendering.
@@ -829,9 +821,9 @@ require('render-markdown').setup({
         -- Fallback icon for 'inline_link' and 'uri_autolink' elements.
         hyperlink = '󰌹 ',
         -- Applies to the inlined icon as a fallback.
-        highlight = 'RenderMarkdownLink',
+        highlight = 'OrgmdLink',
         -- Applies to the link title.
-        highlight_title = 'RenderMarkdownLinkTitle',
+        highlight_title = 'OrgmdLinkTitle',
         -- Applies to WikiLink elements.
         wiki = {
             -- Turn on / off WikiLink rendering.
@@ -845,7 +837,7 @@ require('render-markdown').setup({
                 return nil
             end,
             -- Applies to the inlined icon.
-            highlight = 'RenderMarkdownWikiLink',
+            highlight = 'OrgmdWikiLink',
             -- Highlight for item associated with the WikiLink.
             scope_highlight = nil,
         },
@@ -891,7 +883,7 @@ require('render-markdown').setup({
         -- Priority to assign to sign.
         priority = nil,
         -- Applies to background of sign text.
-        highlight = 'RenderMarkdownSign',
+        highlight = 'OrgmdSign',
     },
     inline_highlight = {
         -- Mimics Obsidian inline highlights when content is surrounded by double equals.
@@ -902,7 +894,7 @@ require('render-markdown').setup({
         -- Additional modes to render inline highlights.
         render_modes = false,
         -- Applies to background of surrounded text.
-        highlight = 'RenderMarkdownInlineHighlight',
+        highlight = 'OrgmdInlineHighlight',
         -- Define custom highlights based on text prefix.
         -- The key is for healthcheck and to allow users to change its values, value type below.
         -- | prefix    | matched against text body, @see :h vim.startswith() |
@@ -929,7 +921,7 @@ require('render-markdown').setup({
         -- Priority to assign to extmarks.
         priority = 0,
         -- Applied to icon.
-        highlight = 'RenderMarkdownIndent',
+        highlight = 'OrgmdIndent',
     },
     html = {
         -- Turn on / off all HTML rendering.
@@ -949,7 +941,7 @@ require('render-markdown').setup({
             -- | nil      | nothing          |
             text = nil,
             -- Highlight for the inlined text.
-            highlight = 'RenderMarkdownHtmlComment',
+            highlight = 'OrgmdHtmlComment',
         },
         -- HTML tags whose start and end will be hidden and icon shown.
         -- The key is matched against the tag name, value type below.
@@ -1031,7 +1023,7 @@ We use the following definitions when discussing indexing into lists:
 <summary>Heading Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     heading = {
         -- Useful context to have when evaluating values.
         -- | level    | the number of '#' in the heading marker         |
@@ -1096,22 +1088,22 @@ require('render-markdown').setup({
         -- Highlight for the heading icon and extends through the entire line.
         -- Output is evaluated by `clamp(value, context.level)`.
         backgrounds = {
-            'RenderMarkdownH1Bg',
-            'RenderMarkdownH2Bg',
-            'RenderMarkdownH3Bg',
-            'RenderMarkdownH4Bg',
-            'RenderMarkdownH5Bg',
-            'RenderMarkdownH6Bg',
+            'OrgmdH1Bg',
+            'OrgmdH2Bg',
+            'OrgmdH3Bg',
+            'OrgmdH4Bg',
+            'OrgmdH5Bg',
+            'OrgmdH6Bg',
         },
         -- Highlight for the heading and sign icons.
         -- Output is evaluated using the same logic as 'backgrounds'.
         foregrounds = {
-            'RenderMarkdownH1',
-            'RenderMarkdownH2',
-            'RenderMarkdownH3',
-            'RenderMarkdownH4',
-            'RenderMarkdownH5',
-            'RenderMarkdownH6',
+            'OrgmdH1',
+            'OrgmdH2',
+            'OrgmdH3',
+            'OrgmdH4',
+            'OrgmdH5',
+            'OrgmdH6',
         },
         -- Define custom heading patterns which allow you to override various properties based on
         -- the contents of a heading.
@@ -1136,7 +1128,7 @@ require('render-markdown').setup({
 <summary>Paragraph Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     paragraph = {
         -- Useful context to have when evaluating values.
         -- | text | text value of the node |
@@ -1171,7 +1163,7 @@ require('render-markdown').setup({
 <summary>Code Block Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     code = {
         -- Turn on / off code block & inline code rendering.
         enabled = true,
@@ -1249,17 +1241,17 @@ require('render-markdown').setup({
         -- Priority to assign to code background highlight.
         priority = 140,
         -- Highlight for code blocks.
-        highlight = 'RenderMarkdownCode',
+        highlight = 'OrgmdCode',
         -- Highlight for code info section, after the language.
-        highlight_info = 'RenderMarkdownCodeInfo',
+        highlight_info = 'OrgmdCodeInfo',
         -- Highlight for language, overrides icon provider value.
         highlight_language = nil,
         -- Highlight for border, use false to add no highlight.
-        highlight_border = 'RenderMarkdownCodeBorder',
+        highlight_border = 'OrgmdCodeBorder',
         -- Highlight for language, used if icon provider does not have a value.
-        highlight_fallback = 'RenderMarkdownCodeFallback',
+        highlight_fallback = 'OrgmdCodeFallback',
         -- Highlight for inline code.
-        highlight_inline = 'RenderMarkdownCodeInline',
+        highlight_inline = 'OrgmdCodeInline',
         -- Highlight for inline code left icon, default to reverse of highlight_inline.
         highlight_inline_left = nil,
         -- Highlight for inline code right icon, default to reverse of highlight_inline.
@@ -1285,7 +1277,7 @@ require('render-markdown').setup({
 <summary>Dashed Line Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     dash = {
         -- Useful context to have when evaluating values.
         -- | width | width of the current window |
@@ -1310,7 +1302,7 @@ require('render-markdown').setup({
         -- Priority to assign to dash.
         priority = nil,
         -- Highlight for the whole line generated from the icon.
-        highlight = 'RenderMarkdownDash',
+        highlight = 'OrgmdDash',
     },
 })
 ```
@@ -1326,7 +1318,7 @@ require('render-markdown').setup({
 <summary>Bullet Point Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     bullet = {
         -- Useful context to have when evaluating values.
         -- | level | how deeply nested the list is, 1-indexed          |
@@ -1362,7 +1354,7 @@ require('render-markdown').setup({
         right_pad = 0,
         -- Highlight for the bullet icon.
         -- Output is evaluated using the same logic as 'icons'.
-        highlight = 'RenderMarkdownBullet',
+        highlight = 'OrgmdBullet',
         -- Highlight for item associated with the bullet point.
         -- Output is evaluated using the same logic as 'icons'.
         scope_highlight = {},
@@ -1383,7 +1375,7 @@ require('render-markdown').setup({
 <summary>Checkbox Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     checkbox = {
         -- Checkboxes are a special instance of a 'list_item' that start with a 'shortcut_link'.
         -- There are two special states for unchecked & checked defined in the markdown grammar.
@@ -1402,7 +1394,7 @@ require('render-markdown').setup({
             -- Replaces '[ ]' of 'task_list_marker_unchecked'.
             icon = '󰄱 ',
             -- Highlight for the unchecked icon.
-            highlight = 'RenderMarkdownUnchecked',
+            highlight = 'OrgmdUnchecked',
             -- Highlight for item associated with unchecked checkbox.
             scope_highlight = nil,
         },
@@ -1410,7 +1402,7 @@ require('render-markdown').setup({
             -- Replaces '[x]' of 'task_list_marker_checked'.
             icon = '󰱒 ',
             -- Highlight for the checked icon.
-            highlight = 'RenderMarkdownChecked',
+            highlight = 'OrgmdChecked',
             -- Highlight for item associated with checked checkbox.
             scope_highlight = nil,
         },
@@ -1423,7 +1415,7 @@ require('render-markdown').setup({
         -- | scope_highlight | optional highlight for item associated with custom checkbox |
         -- stylua: ignore
         custom = {
-            todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'RenderMarkdownTodo', scope_highlight = nil },
+            todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'OrgmdTodo', scope_highlight = nil },
         },
         -- Priority to assign to scope highlight.
         scope_priority = nil,
@@ -1442,7 +1434,7 @@ require('render-markdown').setup({
 <summary>Block Quote Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     quote = {
         -- Turn on / off block quote & callout rendering.
         enabled = true,
@@ -1462,12 +1454,12 @@ require('render-markdown').setup({
         -- Highlight for the quote icon.
         -- If a list is provided output is evaluated by `cycle(value, level)`.
         highlight = {
-            'RenderMarkdownQuote1',
-            'RenderMarkdownQuote2',
-            'RenderMarkdownQuote3',
-            'RenderMarkdownQuote4',
-            'RenderMarkdownQuote5',
-            'RenderMarkdownQuote6',
+            'OrgmdQuote1',
+            'OrgmdQuote2',
+            'OrgmdQuote3',
+            'OrgmdQuote4',
+            'OrgmdQuote5',
+            'OrgmdQuote6',
         },
     },
 })
@@ -1484,7 +1476,7 @@ require('render-markdown').setup({
 <summary>Table Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     pipe_table = {
         -- Turn on / off pipe table rendering.
         enabled = true,
@@ -1533,9 +1525,9 @@ require('render-markdown').setup({
         -- Gets placed in delimiter row for each column, position is based on alignment.
         alignment_indicator = '━',
         -- Highlight for table heading, delimiter, and the line above.
-        head = 'RenderMarkdownTableHead',
+        head = 'OrgmdTableHead',
         -- Highlight for everything else, main table rows and the line below.
-        row = 'RenderMarkdownTableRow',
+        row = 'OrgmdTableRow',
         -- Determines how the table as a whole is rendered.
         -- | none   | { enabled = false }        |
         -- | normal | { border_enabled = false } |
@@ -1556,7 +1548,7 @@ require('render-markdown').setup({
 <summary>Callout Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     callout = {
         -- Callouts are a special instance of a 'block_quote' that start with a 'shortcut_link'.
         -- The key is for healthcheck and to allow users to change its values, value type below.
@@ -1566,34 +1558,34 @@ require('render-markdown').setup({
         -- | quote_icon | optional override for quote.icon value for individual callout       |
         -- | category   | optional metadata useful for filtering                              |
 
-        note      = { raw = '[!NOTE]',      rendered = '󰋽 Note',      highlight = 'RenderMarkdownInfo',    category = 'github'   },
-        tip       = { raw = '[!TIP]',       rendered = '󰌶 Tip',       highlight = 'RenderMarkdownSuccess', category = 'github'   },
-        important = { raw = '[!IMPORTANT]', rendered = '󰅾 Important', highlight = 'RenderMarkdownHint',    category = 'github'   },
-        warning   = { raw = '[!WARNING]',   rendered = '󰀪 Warning',   highlight = 'RenderMarkdownWarn',    category = 'github'   },
-        caution   = { raw = '[!CAUTION]',   rendered = '󰳦 Caution',   highlight = 'RenderMarkdownError',   category = 'github'   },
+        note      = { raw = '[!NOTE]',      rendered = '󰋽 Note',      highlight = 'OrgmdInfo',    category = 'github'   },
+        tip       = { raw = '[!TIP]',       rendered = '󰌶 Tip',       highlight = 'OrgmdSuccess', category = 'github'   },
+        important = { raw = '[!IMPORTANT]', rendered = '󰅾 Important', highlight = 'OrgmdHint',    category = 'github'   },
+        warning   = { raw = '[!WARNING]',   rendered = '󰀪 Warning',   highlight = 'OrgmdWarn',    category = 'github'   },
+        caution   = { raw = '[!CAUTION]',   rendered = '󰳦 Caution',   highlight = 'OrgmdError',   category = 'github'   },
         -- Obsidian: https://help.obsidian.md/Editing+and+formatting/Callouts
-        abstract  = { raw = '[!ABSTRACT]',  rendered = '󰨸 Abstract',  highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        summary   = { raw = '[!SUMMARY]',   rendered = '󰨸 Summary',   highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        tldr      = { raw = '[!TLDR]',      rendered = '󰨸 Tldr',      highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        info      = { raw = '[!INFO]',      rendered = '󰋽 Info',      highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        todo      = { raw = '[!TODO]',      rendered = '󰗡 Todo',      highlight = 'RenderMarkdownInfo',    category = 'obsidian' },
-        hint      = { raw = '[!HINT]',      rendered = '󰌶 Hint',      highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        success   = { raw = '[!SUCCESS]',   rendered = '󰄬 Success',   highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        check     = { raw = '[!CHECK]',     rendered = '󰄬 Check',     highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        done      = { raw = '[!DONE]',      rendered = '󰄬 Done',      highlight = 'RenderMarkdownSuccess', category = 'obsidian' },
-        question  = { raw = '[!QUESTION]',  rendered = '󰘥 Question',  highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        help      = { raw = '[!HELP]',      rendered = '󰘥 Help',      highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        faq       = { raw = '[!FAQ]',       rendered = '󰘥 Faq',       highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        attention = { raw = '[!ATTENTION]', rendered = '󰀪 Attention', highlight = 'RenderMarkdownWarn',    category = 'obsidian' },
-        failure   = { raw = '[!FAILURE]',   rendered = '󰅖 Failure',   highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        fail      = { raw = '[!FAIL]',      rendered = '󰅖 Fail',      highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        missing   = { raw = '[!MISSING]',   rendered = '󰅖 Missing',   highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        danger    = { raw = '[!DANGER]',    rendered = '󱐌 Danger',    highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        error     = { raw = '[!ERROR]',     rendered = '󱐌 Error',     highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        bug       = { raw = '[!BUG]',       rendered = '󰨰 Bug',       highlight = 'RenderMarkdownError',   category = 'obsidian' },
-        example   = { raw = '[!EXAMPLE]',   rendered = '󰉹 Example',   highlight = 'RenderMarkdownHint' ,   category = 'obsidian' },
-        quote     = { raw = '[!QUOTE]',     rendered = '󱆨 Quote',     highlight = 'RenderMarkdownQuote',   category = 'obsidian' },
-        cite      = { raw = '[!CITE]',      rendered = '󱆨 Cite',      highlight = 'RenderMarkdownQuote',   category = 'obsidian' },
+        abstract  = { raw = '[!ABSTRACT]',  rendered = '󰨸 Abstract',  highlight = 'OrgmdInfo',    category = 'obsidian' },
+        summary   = { raw = '[!SUMMARY]',   rendered = '󰨸 Summary',   highlight = 'OrgmdInfo',    category = 'obsidian' },
+        tldr      = { raw = '[!TLDR]',      rendered = '󰨸 Tldr',      highlight = 'OrgmdInfo',    category = 'obsidian' },
+        info      = { raw = '[!INFO]',      rendered = '󰋽 Info',      highlight = 'OrgmdInfo',    category = 'obsidian' },
+        todo      = { raw = '[!TODO]',      rendered = '󰗡 Todo',      highlight = 'OrgmdInfo',    category = 'obsidian' },
+        hint      = { raw = '[!HINT]',      rendered = '󰌶 Hint',      highlight = 'OrgmdSuccess', category = 'obsidian' },
+        success   = { raw = '[!SUCCESS]',   rendered = '󰄬 Success',   highlight = 'OrgmdSuccess', category = 'obsidian' },
+        check     = { raw = '[!CHECK]',     rendered = '󰄬 Check',     highlight = 'OrgmdSuccess', category = 'obsidian' },
+        done      = { raw = '[!DONE]',      rendered = '󰄬 Done',      highlight = 'OrgmdSuccess', category = 'obsidian' },
+        question  = { raw = '[!QUESTION]',  rendered = '󰘥 Question',  highlight = 'OrgmdWarn',    category = 'obsidian' },
+        help      = { raw = '[!HELP]',      rendered = '󰘥 Help',      highlight = 'OrgmdWarn',    category = 'obsidian' },
+        faq       = { raw = '[!FAQ]',       rendered = '󰘥 Faq',       highlight = 'OrgmdWarn',    category = 'obsidian' },
+        attention = { raw = '[!ATTENTION]', rendered = '󰀪 Attention', highlight = 'OrgmdWarn',    category = 'obsidian' },
+        failure   = { raw = '[!FAILURE]',   rendered = '󰅖 Failure',   highlight = 'OrgmdError',   category = 'obsidian' },
+        fail      = { raw = '[!FAIL]',      rendered = '󰅖 Fail',      highlight = 'OrgmdError',   category = 'obsidian' },
+        missing   = { raw = '[!MISSING]',   rendered = '󰅖 Missing',   highlight = 'OrgmdError',   category = 'obsidian' },
+        danger    = { raw = '[!DANGER]',    rendered = '󱐌 Danger',    highlight = 'OrgmdError',   category = 'obsidian' },
+        error     = { raw = '[!ERROR]',     rendered = '󱐌 Error',     highlight = 'OrgmdError',   category = 'obsidian' },
+        bug       = { raw = '[!BUG]',       rendered = '󰨰 Bug',       highlight = 'OrgmdError',   category = 'obsidian' },
+        example   = { raw = '[!EXAMPLE]',   rendered = '󰉹 Example',   highlight = 'OrgmdHint' ,   category = 'obsidian' },
+        quote     = { raw = '[!QUOTE]',     rendered = '󱆨 Quote',     highlight = 'OrgmdQuote',   category = 'obsidian' },
+        cite      = { raw = '[!CITE]',      rendered = '󱆨 Cite',      highlight = 'OrgmdQuote',   category = 'obsidian' },
     },
 })
 ```
@@ -1609,7 +1601,7 @@ require('render-markdown').setup({
 <summary>Link Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     link = {
         -- Turn on / off inline link icon rendering.
         enabled = true,
@@ -1642,9 +1634,9 @@ require('render-markdown').setup({
         -- Fallback icon for 'inline_link' and 'uri_autolink' elements.
         hyperlink = '󰌹 ',
         -- Applies to the inlined icon as a fallback.
-        highlight = 'RenderMarkdownLink',
+        highlight = 'OrgmdLink',
         -- Applies to the link title.
-        highlight_title = 'RenderMarkdownLinkTitle',
+        highlight_title = 'OrgmdLinkTitle',
         -- Applies to WikiLink elements.
         wiki = {
             -- Turn on / off WikiLink rendering.
@@ -1658,7 +1650,7 @@ require('render-markdown').setup({
                 return nil
             end,
             -- Applies to the inlined icon.
-            highlight = 'RenderMarkdownWikiLink',
+            highlight = 'OrgmdWikiLink',
             -- Highlight for item associated with the WikiLink.
             scope_highlight = nil,
         },
@@ -1712,14 +1704,14 @@ require('render-markdown').setup({
 <summary>Sign Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     sign = {
         -- Turn on / off sign rendering.
         enabled = true,
         -- Priority to assign to sign.
         priority = nil,
         -- Applies to background of sign text.
-        highlight = 'RenderMarkdownSign',
+        highlight = 'OrgmdSign',
     },
 })
 ```
@@ -1735,7 +1727,7 @@ require('render-markdown').setup({
 <summary>Indent Configuration</summary>
 
 ```lua
-require('render-markdown').setup({
+require('orgmd').setup({
     indent = {
         -- Mimic org-indent-mode behavior by indenting everything under a heading based on the
         -- level of the heading. Indenting starts from level 2 headings onward by default.
@@ -1756,7 +1748,7 @@ require('render-markdown').setup({
         -- Priority to assign to extmarks.
         priority = 0,
         -- Applied to icon.
-        highlight = 'RenderMarkdownIndent',
+        highlight = 'OrgmdIndent',
     },
 })
 ```
@@ -1767,52 +1759,52 @@ require('render-markdown').setup({
 
 The table below shows all the highlight groups with their default link
 
-| Highlight Group               | Default Group                      | Description                |
-| ----------------------------- | ---------------------------------- | -------------------------- |
-| RenderMarkdownH1              | @markup.heading.1.markdown         | H1 icons                   |
-| RenderMarkdownH2              | @markup.heading.2.markdown         | H2 icons                   |
-| RenderMarkdownH3              | @markup.heading.3.markdown         | H3 icons                   |
-| RenderMarkdownH4              | @markup.heading.4.markdown         | H4 icons                   |
-| RenderMarkdownH5              | @markup.heading.5.markdown         | H5 icons                   |
-| RenderMarkdownH6              | @markup.heading.6.markdown         | H6 icons                   |
-| RenderMarkdownH1Bg            | DiffText                           | H1 background line         |
-| RenderMarkdownH2Bg            | DiffAdd                            | H2 background line         |
-| RenderMarkdownH3Bg            | DiffChange                         | H3 background line         |
-| RenderMarkdownH4Bg            | DiffDelete                         | H4 background line         |
-| RenderMarkdownH5Bg            | Visual                             | H5 background line         |
-| RenderMarkdownH6Bg            | CursorColumn                       | H6 background line         |
-| RenderMarkdownCode            | ColorColumn                        | Code block background      |
-| RenderMarkdownCodeInfo        | @label                             | Code info, after language  |
-| RenderMarkdownCodeBorder      | RenderMarkdownCode                 | Code border background     |
-| RenderMarkdownCodeFallback    | Normal                             | Fallback for code language |
-| RenderMarkdownCodeInline      | RenderMarkdownCode                 | Inline code background     |
-| RenderMarkdownQuote           | @markup.quote                      | Default for block quote    |
-| RenderMarkdownQuote1          | RenderMarkdownQuote                | Level 1 block quote marker |
-| RenderMarkdownQuote2          | RenderMarkdownQuote                | Level 2 block quote marker |
-| RenderMarkdownQuote3          | RenderMarkdownQuote                | Level 3 block quote marker |
-| RenderMarkdownQuote4          | RenderMarkdownQuote                | Level 4 block quote marker |
-| RenderMarkdownQuote5          | RenderMarkdownQuote                | Level 5 block quote marker |
-| RenderMarkdownQuote6          | RenderMarkdownQuote                | Level 6 block quote marker |
-| RenderMarkdownInlineHighlight | RenderMarkdownCodeInline           | Inline highlights contents |
-| RenderMarkdownBullet          | Normal                             | List item bullet points    |
-| RenderMarkdownDash            | LineNr                             | Thematic break line        |
-| RenderMarkdownSign            | SignColumn                         | Sign column background     |
-| RenderMarkdownMath            | @markup.math                       | Latex lines                |
-| RenderMarkdownIndent          | Whitespace                         | Indent icon                |
-| RenderMarkdownHtmlComment     | @comment                           | HTML comment inline text   |
-| RenderMarkdownLink            | @markup.link.label.markdown_inline | Link icon                  |
-| RenderMarkdownLinkTitle       | @markup.link.markdown_inline       | Link title                 |
-| RenderMarkdownWikiLink        | RenderMarkdownLink                 | WikiLink icon              |
-| RenderMarkdownUnchecked       | @markup.list.unchecked             | Unchecked checkbox         |
-| RenderMarkdownChecked         | @markup.list.checked               | Checked checkbox           |
-| RenderMarkdownTodo            | @markup.raw                        | Todo custom checkbox       |
-| RenderMarkdownTableHead       | @markup.heading                    | Pipe table heading rows    |
-| RenderMarkdownTableRow        | Normal                             | Pipe table body rows       |
-| RenderMarkdownSuccess         | DiagnosticOk                       | Success related callouts   |
-| RenderMarkdownInfo            | DiagnosticInfo                     | Info related callouts      |
-| RenderMarkdownHint            | DiagnosticHint                     | Hint related callouts      |
-| RenderMarkdownWarn            | DiagnosticWarn                     | Warning related callouts   |
-| RenderMarkdownError           | DiagnosticError                    | Error related callouts     |
+| Highlight Group      | Default Group                      | Description                |
+| -------------------- | ---------------------------------- | -------------------------- |
+| OrgmdH1              | @markup.heading.1.markdown         | H1 icons                   |
+| OrgmdH2              | @markup.heading.2.markdown         | H2 icons                   |
+| OrgmdH3              | @markup.heading.3.markdown         | H3 icons                   |
+| OrgmdH4              | @markup.heading.4.markdown         | H4 icons                   |
+| OrgmdH5              | @markup.heading.5.markdown         | H5 icons                   |
+| OrgmdH6              | @markup.heading.6.markdown         | H6 icons                   |
+| OrgmdH1Bg            | DiffText                           | H1 background line         |
+| OrgmdH2Bg            | DiffAdd                            | H2 background line         |
+| OrgmdH3Bg            | DiffChange                         | H3 background line         |
+| OrgmdH4Bg            | DiffDelete                         | H4 background line         |
+| OrgmdH5Bg            | Visual                             | H5 background line         |
+| OrgmdH6Bg            | CursorColumn                       | H6 background line         |
+| OrgmdCode            | ColorColumn                        | Code block background      |
+| OrgmdCodeInfo        | @label                             | Code info, after language  |
+| OrgmdCodeBorder      | OrgmdCode                          | Code border background     |
+| OrgmdCodeFallback    | Normal                             | Fallback for code language |
+| OrgmdCodeInline      | OrgmdCode                          | Inline code background     |
+| OrgmdQuote           | @markup.quote                      | Default for block quote    |
+| OrgmdQuote1          | OrgmdQuote                         | Level 1 block quote marker |
+| OrgmdQuote2          | OrgmdQuote                         | Level 2 block quote marker |
+| OrgmdQuote3          | OrgmdQuote                         | Level 3 block quote marker |
+| OrgmdQuote4          | OrgmdQuote                         | Level 4 block quote marker |
+| OrgmdQuote5          | OrgmdQuote                         | Level 5 block quote marker |
+| OrgmdQuote6          | OrgmdQuote                         | Level 6 block quote marker |
+| OrgmdInlineHighlight | OrgmdCodeInline                    | Inline highlights contents |
+| OrgmdBullet          | Normal                             | List item bullet points    |
+| OrgmdDash            | LineNr                             | Thematic break line        |
+| OrgmdSign            | SignColumn                         | Sign column background     |
+| OrgmdMath            | @markup.math                       | Latex lines                |
+| OrgmdIndent          | Whitespace                         | Indent icon                |
+| OrgmdHtmlComment     | @comment                           | HTML comment inline text   |
+| OrgmdLink            | @markup.link.label.markdown_inline | Link icon                  |
+| OrgmdLinkTitle       | @markup.link.markdown_inline       | Link title                 |
+| OrgmdWikiLink        | OrgmdLink                          | WikiLink icon              |
+| OrgmdUnchecked       | @markup.list.unchecked             | Unchecked checkbox         |
+| OrgmdChecked         | @markup.list.checked               | Checked checkbox           |
+| OrgmdTodo            | @markup.raw                        | Todo custom checkbox       |
+| OrgmdTableHead       | @markup.heading                    | Pipe table heading rows    |
+| OrgmdTableRow        | Normal                             | Pipe table body rows       |
+| OrgmdSuccess         | DiagnosticOk                       | Success related callouts   |
+| OrgmdInfo            | DiagnosticInfo                     | Info related callouts      |
+| OrgmdHint            | DiagnosticHint                     | Hint related callouts      |
+| OrgmdWarn            | DiagnosticWarn                     | Warning related callouts   |
+| OrgmdError           | DiagnosticError                    | Error related callouts     |
 
 # Info
 
@@ -1826,7 +1818,7 @@ The table below shows all the highlight groups with their default link
 > - Add `vimwiki` to the `file_types` configuration of this plugin
 >
 > ```lua
-> require('render-markdown').setup({
+> require('orgmd').setup({
 >     file_types = { 'markdown', 'vimwiki' },
 > })
 > ```
@@ -1878,18 +1870,10 @@ The table below shows all the highlight groups with their default link
 
 # Acknowledgments
 
+- [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim):
+  The original plugin this project is forked from
 - [headlines.nvim](https://github.com/lukas-reineke/headlines.nvim): The plugin
-  that inspired me to create this one and whose implementation I used as a reference
-  for the original version
+  that inspired `render-markdown.nvim` and whose implementation was used as a
+  reference for the original version
 - [crates.nvim](https://github.com/Saecki/crates.nvim): Used the in-process lsp
   implementation as an awesome reference [lsp.lua](https://github.com/saecki/crates.nvim/blob/main/lua/crates/lsp.lua)
-
-<!-- panvimdoc-ignore-start -->
-
-# Donate
-
-I enjoy working on these projects and will continue to do so with the time I can
-find. Any support is appreciated including starring the repo and reporting issues.
-Money is also nice: [Donate via Stripe](https://donate.stripe.com/4gw2bSbwA5gw5s48ww).
-
-<!-- panvimdoc-ignore-end -->

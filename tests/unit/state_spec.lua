@@ -1,12 +1,12 @@
 ---@module 'luassert'
 
-local state = require('render-markdown.state')
+local state = require('orgmd.state')
 
 describe('state', function()
-    ---@param config render.md.UserConfig
+    ---@param config orgmd.UserConfig
     ---@param expected string[]
     local function validate(config, expected)
-        require('render-markdown').setup(config)
+        require('orgmd').setup(config)
         assert.same(expected, state.validate())
     end
 

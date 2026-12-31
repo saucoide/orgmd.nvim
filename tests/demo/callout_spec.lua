@@ -12,7 +12,7 @@ describe('demo/callout.md', function()
         marks:add(row:get(0, 0), { 0, 1 }, util.heading.icon(1))
         marks:add(row:get(0, 1), { 0, 0 }, util.heading.bg(1))
 
-        local info = 'RmInfo'
+        local info = 'OmInfo'
         marks:add(row:get(1, 0), { 0, 1 }, util.quote(info))
         marks:add(row:get(0, 0), { 2, 9 }, {
             virt_text = { { '󰋽 Note', info } },
@@ -27,7 +27,7 @@ describe('demo/callout.md', function()
         marks:add(row:get(0, 0), { 0, 1 }, util.heading.icon(1))
         marks:add(row:get(0, 1), { 0, 0 }, util.heading.bg(1))
 
-        local ok = 'RmSuccess'
+        local ok = 'OmSuccess'
         marks:add(row:get(1, 0), { 0, 1 }, util.quote(ok))
         marks:add(row:get(0, 0), { 2, 8 }, {
             virt_text = { { '󰌶 Tip', ok } },
@@ -49,7 +49,7 @@ describe('demo/callout.md', function()
         marks:add(row:get(0, 0), { 0, 1 }, util.heading.icon(1))
         marks:add(row:get(0, 1), { 0, 0 }, util.heading.bg(1))
 
-        local hint = 'RmHint'
+        local hint = 'OmHint'
         marks:add(row:get(1, 0), { 0, 1 }, util.quote(hint))
         marks:add(row:get(0, 0), { 2, 14 }, {
             virt_text = { { '󰅾 Important', hint } },
@@ -61,7 +61,7 @@ describe('demo/callout.md', function()
         marks:add(row:get(0, 0), { 0, 1 }, util.heading.icon(1))
         marks:add(row:get(0, 1), { 0, 0 }, util.heading.bg(1))
 
-        local warn = 'RmWarn'
+        local warn = 'OmWarn'
         marks:add(row:get(1, 0), { 0, 1 }, util.quote(warn))
         marks:add(row:get(0, 0), { 2, 12 }, {
             virt_text = { { '󰀪 Custom Title', warn } },
@@ -74,7 +74,7 @@ describe('demo/callout.md', function()
         marks:add(row:get(0, 0), { 0, 1 }, util.heading.icon(1))
         marks:add(row:get(0, 1), { 0, 0 }, util.heading.bg(1))
 
-        local err = 'RmError'
+        local err = 'OmError'
         marks:add(row:get(1, 0), { 0, 1 }, util.quote(err))
         marks:add(row:get(0, 0), { 2, 12 }, {
             virt_text = { { '󰳦 Caution', err } },

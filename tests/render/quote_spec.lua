@@ -21,10 +21,10 @@ describe('quote', function()
         local marks, row = util.marks(), util.row()
 
         local levels = {
-            'RmHint',
-            'RmQuote2',
-            'RmError',
-            'RmQuote3',
+            'OmHint',
+            'OmQuote2',
+            'OmError',
+            'OmQuote3',
         }
 
         marks:add(row:get(0, 0), { 0, 1 }, util.quote(levels[1]))
@@ -88,8 +88,8 @@ describe('quote', function()
         local marks, row = util.marks(), util.row()
 
         local levels = {
-            'RmQuote1',
-            'RmSuccess',
+            'OmQuote1',
+            'OmSuccess',
         }
 
         marks:add(row:get(0, 0), { 0, 1 }, util.quote(levels[1]))

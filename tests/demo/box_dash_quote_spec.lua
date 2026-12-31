@@ -28,12 +28,12 @@ describe('demo/box_dash_quote.md', function()
         marks:add(row:get(1, 0), { 0, 2 }, util.bullet(1))
 
         marks:add(row:get(2), 0, {
-            virt_text = { { ('─'):rep(vim.o.columns), 'RmDash' } },
+            virt_text = { { ('─'):rep(vim.o.columns), 'OmDash' } },
             virt_text_pos = 'overlay',
         })
 
-        marks:add(row:get(2, 0), { 2, 3 }, util.quote('RmQuote1'))
-        marks:add(row:get(1, 0), { 2, 3 }, util.quote('RmQuote1'))
+        marks:add(row:get(2, 0), { 2, 3 }, util.quote('OmQuote1'))
+        marks:add(row:get(1, 0), { 2, 3 }, util.quote('OmQuote1'))
 
         util.assert_view(marks, {
             '󰫎 󰲡 Checkbox / Dash / Quote',

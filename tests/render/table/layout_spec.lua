@@ -16,7 +16,7 @@ describe('table', function()
         '| Item 1    | Item 2    |',
     }
 
-    ---@return render.md.test.Marks
+    ---@return orgmd.test.Marks
     local function shared()
         local marks, row = util.marks(), util.row()
 
@@ -38,7 +38,7 @@ describe('table', function()
         return marks
     end
 
-    ---@return render.md.test.Marks
+    ---@return orgmd.test.Marks
     local function pipes()
         local marks, row = util.marks(), util.row()
 
@@ -281,7 +281,7 @@ describe('table', function()
             virt_text = {
                 {
                     '│ Heading 1 │ `Heading 2`            │',
-                    'RmTableHead',
+                    'OmTableHead',
                 },
             },
             virt_text_pos = 'overlay',
@@ -295,7 +295,7 @@ describe('table', function()
             virt_text = {
                 {
                     '│ `Item 行` │ [link](https://行.com) │',
-                    'RmTableRow',
+                    'OmTableRow',
                 },
             },
             virt_text_pos = 'overlay',
@@ -304,7 +304,7 @@ describe('table', function()
             virt_text = {
                 {
                     '│ &lt;1&gt; │ ==Itém 2==             │',
-                    'RmTableRow',
+                    'OmTableRow',
                 },
             },
             virt_text_pos = 'overlay',
@@ -313,7 +313,7 @@ describe('table', function()
             virt_text = {
                 {
                     '│ Regular   │ [[行\\│link]]           │',
-                    'RmTableRow',
+                    'OmTableRow',
                 },
             },
             virt_text_pos = 'overlay',
@@ -322,7 +322,7 @@ describe('table', function()
 
         marks:add(row:get(1), 0, util.table.border(true, true, 11, 11))
         marks:add(row:get(0, 0), { 0, 25 }, {
-            virt_text = { { '│ Heading 1 │ Heading 2 │', 'RmTableHead' } },
+            virt_text = { { '│ Heading 1 │ Heading 2 │', 'OmTableHead' } },
             virt_text_pos = 'overlay',
         })
         marks:add(
@@ -331,7 +331,7 @@ describe('table', function()
             util.table.delimiter(0, { 11 }, { 11 })
         )
         marks:add(row:get(1, 0), { 0, 25 }, {
-            virt_text = { { '│ Item 1    │ Item 2    │', 'RmTableRow' } },
+            virt_text = { { '│ Item 1    │ Item 2    │', 'OmTableRow' } },
             virt_text_pos = 'overlay',
         })
         marks:add(row:get(0), 0, util.table.border(true, false, 11, 11))

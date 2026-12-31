@@ -36,21 +36,21 @@ describe('demo/latex.md', function()
 
         marks:add(row:get(1), 0, {
             virt_lines = {
-                { { inline.output[1] .. '       ', 'RmMath' } },
+                { { inline.output[1] .. '       ', 'OmMath' } },
             },
             virt_lines_above = true,
         })
         marks:add(row:get(0, 0), { 0, 21 }, {
-            virt_text = { { inline.output[2], 'RmMath' } },
+            virt_text = { { inline.output[2], 'OmMath' } },
             virt_text_pos = 'inline',
             conceal = '',
         })
 
         marks:add(row:get(2), 0, {
             virt_lines = {
-                { { block.output[1], 'RmMath' } },
-                { { block.output[2] .. ' ', 'RmMath' } },
-                { { block.output[3] .. ' ', 'RmMath' } },
+                { { block.output[1], 'OmMath' } },
+                { { block.output[2] .. ' ', 'OmMath' } },
+                { { block.output[3] .. ' ', 'OmMath' } },
             },
             virt_lines_above = true,
         })

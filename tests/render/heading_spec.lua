@@ -330,17 +330,17 @@ describe('heading', function()
         local marks = util.marks()
         marks:add(0, 0, util.heading.sign(2))
         marks:add(0, 0, {
-            virt_text = { { '󰲣 ', 'RmH2:RmH2Bg' } },
+            virt_text = { { '󰲣 ', 'OmH2:OmH2Bg' } },
             virt_text_pos = 'inline',
         })
         marks:add({ 0, 1 }, { 0, 0 }, util.heading.bg(2))
         marks:add(1, 0, {
-            virt_text = { { '  ', 'RmH2:RmH2Bg' } },
+            virt_text = { { '  ', 'OmH2:OmH2Bg' } },
             virt_text_pos = 'inline',
         })
         marks:add({ 1, 2 }, { 0, 0 }, util.heading.bg(2))
         marks:add(2, 0, {
-            virt_text = { { '  ', 'RmH2:RmH2Bg' } },
+            virt_text = { { '  ', 'OmH2:OmH2Bg' } },
             virt_text_pos = 'inline',
         })
         marks:add({ 2, 2 }, { 0, 3 }, util.conceal())

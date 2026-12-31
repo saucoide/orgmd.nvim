@@ -19,7 +19,7 @@ describe('indent', function()
         'Bar',
     }
 
-    ---@return render.md.test.Marks
+    ---@return orgmd.test.Marks
     local function shared()
         local marks, row = util.marks(), util.row()
 
@@ -47,14 +47,14 @@ describe('indent', function()
         return marks
     end
 
-    ---@return render.md.test.Marks
+    ---@return orgmd.test.Marks
     local function borders()
         ---@param level integer
         ---@param position 'above'|'below'
         ---@return vim.api.keyset.set_extmark
         local function border(level, position)
             local icon = position == 'above' and '▄' or '▀'
-            local background = ('Rm_RmH%dBg_bg_as_fg'):format(level)
+            local background = ('Om_RmH%dBg_bg_as_fg'):format(level)
             ---@type vim.api.keyset.set_extmark
             return {
                 virt_text = { { icon:rep(vim.o.columns), background } },

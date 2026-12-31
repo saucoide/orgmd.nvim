@@ -1,25 +1,25 @@
 ---@module 'luassert'
 
----@class render.md.test.Range
+---@class orgmd.test.Range
 ---@field [1] integer
 ---@field [2]? integer
 
----@class render.md.test.MarkInfo: render.md.mark.Opts
----@field row render.md.test.Range
----@field col render.md.test.Range
+---@class orgmd.test.MarkInfo: orgmd.mark.Opts
+---@field row orgmd.test.Range
+---@field col orgmd.test.Range
 
----@class render.md.test.Util
+---@class orgmd.test.Util
 local M = {}
 
----@class render.md.test.util.Setup
+---@class orgmd.test.util.Setup
 M.setup = {}
 
 ---@private
----@param opts? render.md.UserConfig
+---@param opts? orgmd.UserConfig
 function M.setup.init(opts)
     require('luassert.assert'):set_parameter('TableFormatLevel', 4)
     require('luassert.assert'):set_parameter('TableErrorHighlightColor', 'none')
-    ---@type render.md.UserConfig
+    ---@type orgmd.UserConfig
     local test_config = {
         anti_conceal = { enabled = false },
         win_options = { concealcursor = { rendered = 'nvic' } },
@@ -30,11 +30,11 @@ function M.setup.init(opts)
         },
     }
     local config = vim.tbl_deep_extend('force', test_config, opts or {})
-    require('render-markdown').setup(config)
+    require('orgmd').setup(config)
 end
 
 ---@param file string
----@param opts? render.md.UserConfig
+---@param opts? orgmd.UserConfig
 function M.setup.file(file, opts)
     M.setup.init(opts)
     vim.cmd('e ' .. file)
@@ -42,7 +42,7 @@ function M.setup.file(file, opts)
 end
 
 ---@param lines string[]
----@param opts? render.md.UserConfig
+---@param opts? orgmd.UserConfig
 function M.setup.text(lines, opts)
     M.setup.init(opts)
     local buf = vim.api.nvim_create_buf(false, true)
@@ -77,15 +77,15 @@ function M.highlight(kind)
     local highlight ---@type string
     if kind == 'code' then
         priority = 140
-        highlight = 'RmCodeInline'
+        highlight = 'OmCodeInline'
     elseif kind == 'inline' then
-        highlight = 'RmInlineHighlight'
+        highlight = 'OmInlineHighlight'
     elseif kind == 'link' then
         priority = 1000
-        highlight = 'RmLink'
+        highlight = 'OmLink'
     elseif kind == 'title' then
         priority = 1000
-        highlight = 'RmLinkTitle'
+        highlight = 'OmLinkTitle'
     end
     ---@type vim.api.keyset.set_extmark
     return {
@@ -100,16 +100,16 @@ end
 ---@param icon? string
 ---@return vim.api.keyset.set_extmark
 function M.checkbox(kind, space, icon)
-    local line = {} ---@type render.md.mark.Line
+    local line = {} ---@type orgmd.mark.Line
     if kind == 'checked' then
-        line[#line + 1] = { icon or '󰱒 ', 'RmChecked' }
+        line[#line + 1] = { icon or '󰱒 ', 'OmChecked' }
     elseif kind == 'unchecked' then
-        line[#line + 1] = { icon or '󰄱 ', 'RmUnchecked' }
+        line[#line + 1] = { icon or '󰄱 ', 'OmUnchecked' }
     elseif kind == 'todo' then
-        line[#line + 1] = { icon or '󰥔 ', 'RmTodo' }
+        line[#line + 1] = { icon or '󰥔 ', 'OmTodo' }
     end
     if space > 0 then
-        line[#line + 1] = { (' '):rep(space), 'RmPadding' }
+        line[#line + 1] = { (' '):rep(space), 'OmPadding' }
     end
     ---@type vim.api.keyset.set_extmark
     return {
@@ -127,7 +127,7 @@ function M.bullet(level, spaces)
     ---@type vim.api.keyset.set_extmark
     return {
         virt_text = {
-            { (' '):rep(spaces or 0) .. icons[level], 'RmBullet' },
+            { (' '):rep(spaces or 0) .. icons[level], 'OmBullet' },
         },
         virt_text_pos = 'overlay',
     }
@@ -138,7 +138,7 @@ end
 function M.ordered(level)
     ---@type vim.api.keyset.set_extmark
     return {
-        virt_text = { { ('%d.'):format(level), 'RmBullet' } },
+        virt_text = { { ('%d.'):format(level), 'OmBullet' } },
         virt_text_pos = 'overlay',
     }
 end
@@ -155,7 +155,7 @@ function M.link(kind)
         wiki = '󱗖 ',
         youtube = '󰗃 ',
     }
-    local highlight = kind == 'wiki' and 'RmWikiLink' or 'RmLink'
+    local highlight = kind == 'wiki' and 'OmWikiLink' or 'OmLink'
     ---@type vim.api.keyset.set_extmark
     return {
         priority = 9000,
@@ -184,12 +184,12 @@ function M.padding(spaces, opts)
     return {
         priority = opts.priority or (opts.priority ~= false and 100 or nil),
         hl_mode = opts.combine and 'combine' or nil,
-        virt_text = { { (' '):rep(spaces), opts.highlight or 'RmPadding' } },
+        virt_text = { { (' '):rep(spaces), opts.highlight or 'OmPadding' } },
         virt_text_pos = 'inline',
     }
 end
 
----@class render.md.test.Indent
+---@class orgmd.test.Indent
 M.indent = {}
 
 ---@param lengths integer[]
@@ -215,20 +215,20 @@ end
 
 ---@private
 ---@param lengths integer[]
----@return render.md.mark.Line
+---@return orgmd.mark.Line
 function M.indent.line(lengths)
-    local result = {} ---@type render.md.mark.Line
+    local result = {} ---@type orgmd.mark.Line
     for _, length in ipairs(lengths) do
         if length == 1 then
-            result[#result + 1] = { '▎', 'RmIndent' }
+            result[#result + 1] = { '▎', 'OmIndent' }
         else
-            result[#result + 1] = { (' '):rep(length), 'RmPadding' }
+            result[#result + 1] = { (' '):rep(length), 'OmPadding' }
         end
     end
     return result
 end
 
----@class render.md.test.Heading
+---@class orgmd.test.Heading
 M.heading = {}
 
 ---@param level integer
@@ -237,7 +237,7 @@ function M.heading.sign(level)
     ---@type vim.api.keyset.set_extmark
     return {
         sign_text = '󰫎 ',
-        sign_hl_group = ('Rm_RmH%d_RmSign'):format(level),
+        sign_hl_group = ('Om_RmH%d_RmSign'):format(level),
     }
 end
 
@@ -246,7 +246,7 @@ end
 function M.heading.icon(level)
     local icons =
         { '󰲡 ', ' 󰲣 ', '  󰲥 ', '   󰲧 ', '    󰲩 ', '     󰲫 ' }
-    local highlight = ('RmH%d:RmH%dBg'):format(level, level)
+    local highlight = ('OmH%d:OmH%dBg'):format(level, level)
     ---@type vim.api.keyset.set_extmark
     return {
         virt_text = { { icons[level], highlight } },
@@ -260,27 +260,27 @@ function M.heading.bg(level)
     ---@type vim.api.keyset.set_extmark
     return {
         hl_eol = true,
-        hl_group = ('RmH%dBg'):format(level),
+        hl_group = ('OmH%dBg'):format(level),
     }
 end
 
----@class render.md.test.Code
+---@class orgmd.test.Code
 M.code = {}
 
----@param name render.md.test.Language
+---@param name orgmd.test.Language
 ---@return vim.api.keyset.set_extmark
 function M.code.sign(name)
     local icon = assert(M.code.icon(name))
     ---@type vim.api.keyset.set_extmark
     return {
         sign_text = icon[1],
-        sign_hl_group = ('Rm_%s_RmSign'):format(icon[2]),
+        sign_hl_group = ('Om_%s_RmSign'):format(icon[2]),
     }
 end
 
 ---@param border string
 ---@param full boolean
----@param ... render.md.test.Language|string|integer
+---@param ... orgmd.test.Language|string|integer
 ---@return vim.api.keyset.set_extmark
 function M.code.border(border, full, ...)
     local parts = { ... }
@@ -289,18 +289,18 @@ function M.code.border(border, full, ...)
         parts[#parts] = parts[#parts] + vim.o.columns
     end
 
-    local line = {} ---@type render.md.mark.Line
+    local line = {} ---@type orgmd.mark.Line
     for _, part in ipairs(parts) do
         if type(part) == 'string' then
             local icon = M.code.icon(part)
             if icon then
-                local icon_hl = ('%s:RmCodeBorder'):format(icon[2])
+                local icon_hl = ('%s:OmCodeBorder'):format(icon[2])
                 line[#line + 1] = { icon[1] .. part, icon_hl }
             else
-                line[#line + 1] = { part, 'RmCodeInfo:RmCodeBorder' }
+                line[#line + 1] = { part, 'OmCodeInfo:OmCodeBorder' }
             end
         elseif type(part) == 'number' then
-            line[#line + 1] = { border:rep(part), 'Rm_RmCodeBorder_bg_as_fg' }
+            line[#line + 1] = { border:rep(part), 'Om_RmCodeBorder_bg_as_fg' }
         else
             error(('invalid border type: %s'):format(type(part)))
         end
@@ -313,24 +313,24 @@ function M.code.border(border, full, ...)
     }
 end
 
----@alias render.md.test.Language 'lua'|'py'|'python'|'rs'|'rust'
+---@alias orgmd.test.Language 'lua'|'py'|'python'|'rs'|'rust'
 
----@class render.md.test.Icon
+---@class orgmd.test.Icon
 ---@field [1] string
 ---@field [2] string
 
 ---@private
----@param name render.md.test.Language
----@return render.md.test.Icon?
+---@param name orgmd.test.Language
+---@return orgmd.test.Icon?
 function M.code.icon(name)
     if name == 'lua' then
-        ---@type render.md.test.Icon
+        ---@type orgmd.test.Icon
         return { '󰢱 ', 'MiniIconsAzure' }
     elseif name == 'py' or name == 'python' then
-        ---@type render.md.test.Icon
+        ---@type orgmd.test.Icon
         return { '󰌠 ', 'MiniIconsYellow' }
     elseif name == 'rs' or name == 'rust' then
-        ---@type render.md.test.Icon
+        ---@type orgmd.test.Icon
         return { '󱘗 ', 'MiniIconsOrange' }
     else
         return nil
@@ -343,7 +343,7 @@ function M.code.bg()
     return {
         priority = 140,
         hl_eol = true,
-        hl_group = 'RmCode',
+        hl_group = 'OmCode',
     }
 end
 
@@ -353,7 +353,7 @@ function M.code.hide(width)
     ---@type vim.api.keyset.set_extmark
     return {
         priority = 0,
-        virt_text = { { (' '):rep(vim.o.columns * 2), 'RmPadding' } },
+        virt_text = { { (' '):rep(vim.o.columns * 2), 'OmPadding' } },
         ---@diagnostic disable-next-line: assign-type-mismatch
         virt_text_pos = 'win_col',
         virt_text_win_col = width,
@@ -366,17 +366,17 @@ end
 function M.code.padding(kind, spaces)
     return M.padding(spaces, {
         priority = kind == 'inline' and 0 or nil,
-        highlight = kind == 'inline' and 'RmCodeInline' or 'RmCode',
+        highlight = kind == 'inline' and 'OmCodeInline' or 'OmCode',
     })
 end
 
----@class render.md.test.Table
+---@class orgmd.test.Table
 M.table = {}
 
 ---@param head boolean
 ---@return vim.api.keyset.set_extmark
 function M.table.pipe(head)
-    local highlight = head and 'RmTableHead' or 'RmTableRow'
+    local highlight = head and 'OmTableHead' or 'OmTableRow'
     ---@type vim.api.keyset.set_extmark
     return {
         virt_text = { { '│', highlight } },
@@ -390,7 +390,7 @@ end
 ---@return vim.api.keyset.set_extmark
 function M.table.border(virtual, above, ...)
     local chars = above and { '┌', '┬', '┐' } or { '└', '┴', '┘' }
-    local highlight = above and 'RmTableHead' or 'RmTableRow'
+    local highlight = above and 'OmTableHead' or 'OmTableRow'
     local inner = vim.iter({ ... })
         :map(function(length)
             return ('─'):rep(length)
@@ -425,9 +425,9 @@ function M.table.delimiter(padding, ...)
                 :join('')
         end)
         :join('┼')
-    local line = { { '├' .. inner .. '┤', 'RmTableHead' } }
+    local line = { { '├' .. inner .. '┤', 'OmTableHead' } }
     if padding > 0 then
-        line[#line + 1] = { (' '):rep(padding), 'RmPadding' }
+        line[#line + 1] = { (' '):rep(padding), 'OmPadding' }
     end
     ---@type vim.api.keyset.set_extmark
     return {
@@ -453,14 +453,14 @@ function M.set_row(row, scroll_to_top)
     vim.wait(0)
 end
 
----@param marks render.md.test.Marks
+---@param marks orgmd.test.Marks
 ---@param screen string[]
 function M.assert_view(marks, screen)
     M.assert_marks(marks:get())
     M.assert_screen(screen)
 end
 
----@param expected render.md.test.MarkInfo[]
+---@param expected orgmd.test.MarkInfo[]
 function M.assert_marks(expected)
     local actual = M.actual_marks()
     for i = 1, math.min(#expected, #actual) do
@@ -471,13 +471,13 @@ function M.assert_marks(expected)
 end
 
 ---@private
----@return render.md.test.MarkInfo[]
+---@return orgmd.test.MarkInfo[]
 function M.actual_marks()
-    local ui = require('render-markdown.core.ui')
+    local ui = require('orgmd.core.ui')
     local marks = vim.api.nvim_buf_get_extmarks(0, ui.ns, 0, -1, {
         details = true,
     })
-    local actual = {} ---@type render.md.test.MarkDetails[]
+    local actual = {} ---@type orgmd.test.MarkDetails[]
     for _, mark in ipairs(marks) do
         local row, col = mark[2], mark[3]
         local details = assert(mark[4], 'missing details')
